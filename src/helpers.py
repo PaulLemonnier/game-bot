@@ -14,15 +14,15 @@ def load_json(filename: str) -> dict:
     print(f"Data loaded from {filename}")
     return data
 
-def search_word_in_list(search_word: str, words_list: list[str]) -> bool:
-    """Check whether a word contains the search string, ignoring case and accents.
+def search_word_in_list(search_words: list[str], words_list: list[str]) -> bool:
+    """Check whether any word contains a search string, ignoring case and accents.
 
     Args:
-        search_word: Substring to search for.
+        search_word: Substring or substrings to search for.
         words_list: Words to inspect.
 
     Returns:
-        True if at least one word contains the normalized search string,
+        True if at least one word contains any normalized search string,
         otherwise False.
     """
     def normalize(text: str) -> str:
@@ -33,5 +33,10 @@ def search_word_in_list(search_word: str, words_list: list[str]) -> bool:
             if not unicodedata.combining(character)
         ).casefold()
 
-    normalized_search_word = normalize(search_word)
-    return any(normalized_search_word in normalize(word) for word in words_list)
+    normalized_search_words = [normalize(word) for word in search_words]
+    normalized_words = [normalize(word) for word in words_list]
+    return any(
+        search in word
+        for search in normalized_search_words
+        for word in normalized_words
+    )

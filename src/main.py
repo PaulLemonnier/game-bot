@@ -6,8 +6,9 @@ from src.system import launch_loop, interruptible_wait_until, interruptible_slee
 from src.listener import get_zqsde_move
 from src.execution import execute_move, execute_inverse_move
 from src.helpers import load_json
-from src.actions import collect, fight, peche_ocr
+from src.actions import collect, fight, peche_ocr, fight_attirance, defend_wait
 from src.ocr import take_screen_zone, predict_text
+from src.click_move import go_to_fleur
 
 
 def main_for_bois_cereales():
@@ -55,6 +56,94 @@ def main_for_peche_astrub():
         interruptible_sleep(120)
 
 
+def main_for_peche_amakna():
+    """
+    Se rendre en 9,18 et aller dans le renfoncement de l'étang
+    """
+    # move_bot = load_json("zqsde_move_peche_amakna_bot.json")
+    
+    fight()
+    go_to_fleur()
+
+    interruptible_sleep(1)
+    keyboard.press("z")
+    interruptible_sleep(0.3)
+    keyboard.release("z")
+    fight()
+
+    list_is_fish = []
+    is_fish = peche_ocr()
+    list_is_fish.append(is_fish)
+    while any(list_is_fish[-3:]):
+        is_fish = peche_ocr()
+        list_is_fish.append(is_fish)
+        fight_attirance()
+
+    if not any(list_is_fish[-3:]):
+        fight()
+        go_to_fleur()
+
+        interruptible_sleep(1)
+        keyboard.press("s")
+        interruptible_sleep(2)
+        keyboard.release("s")
+        fight()
+
+    list_is_fish = []
+    is_fish = peche_ocr()
+    list_is_fish.append(is_fish)
+    while any(list_is_fish[-3:]):
+        is_fish = peche_ocr()
+        list_is_fish.append(is_fish)
+        fight_attirance()
+    
+    if not any(list_is_fish[-3:]):
+        
+        go_to_fleur()
+        interruptible_sleep(1)
+        keyboard.press("d")
+        interruptible_sleep(1.5)
+        keyboard.release("d")
+        fight()
+
+    list_is_fish = []
+    is_fish = peche_ocr()
+    list_is_fish.append(is_fish)
+    while any(list_is_fish[-3:]):
+        is_fish = peche_ocr()
+        list_is_fish.append(is_fish)
+        fight_attirance()
+    
+    if not any(list_is_fish[-3:]):
+        go_to_fleur()
+        interruptible_sleep(1)
+        keyboard.press("s")
+        interruptible_sleep(2)
+        keyboard.release("s")
+        interruptible_sleep(0.5)
+        keyboard.press("d")
+        interruptible_sleep(1.4)
+        keyboard.release("d")
+        fight()
+
+    list_is_fish = []
+    is_fish = peche_ocr()
+    list_is_fish.append(is_fish)
+    while any(list_is_fish[-3:]):
+        is_fish = peche_ocr()
+        list_is_fish.append(is_fish)
+        fight_attirance()
+
+    if not any(list_is_fish[-3:]):
+        fight()
+        interruptible_sleep(1)
+        keyboard.press("q")
+        interruptible_sleep(3)
+        keyboard.release("q")
+        defend_wait(150)
+        # keyboard.press_and_release("à")
+
+
 
 # MOVE = load_json("zqsde_move_bois2.json")
 
@@ -71,7 +160,8 @@ def main():
     # interruptible_wait_until(120)
 
     # main_for_bois_cereales()
-    main_for_peche_astrub()
+    # main_for_peche_astrub()
+    main_for_peche_amakna()
 
     # BASIC COLLECT
     # collect()

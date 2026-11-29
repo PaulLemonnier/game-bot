@@ -51,14 +51,33 @@ def peche():
         print("Ferrer")
         interruptible_sleep(1)
 
+def go_to_fleur() -> bool:
+    try:
+        pos_fleur = pyautogui.locateOnScreen(
+            BASE_IMAGE_PATH + "fleur_verte_peche.png",
+            confidence=0.8,
+            grayscale=True,
+        )
+    except pyautogui.ImageNotFoundException:
+        pos_fleur = None
 
-@launch_loop
-def main():
+    if pos_fleur:
+        pyautogui.click(pyautogui.center(pos_fleur))
+        interruptible_sleep(1)
+        return True
+    else :
+        interruptible_sleep(1)
+        return False
 
-    peche()
+# @launch_loop
+# def main():
+
+#     keyboard.wait("a")
+#     if go_to_fleur():
+#         print("fleur")
 
 
-main()
+# main()
 
 # python -m src.click_move
 # python -m mouseinfo

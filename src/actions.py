@@ -1,31 +1,43 @@
 import keyboard
 import numpy as np
 from time import perf_counter
-from src.system import interruptible_wait_until
+from src.system import interruptible_sleep
 from src.ocr import take_screen_zone, predict_text
 from src.helpers import search_word_in_list
 
 def collect() -> None:
     keyboard.press_and_release('e')
-    interruptible_wait_until(4)
+    interruptible_sleep(4)
 
 def fight() -> None:
-    keyboard.press_and_release('1')
-    interruptible_wait_until(1)
-    keyboard.press_and_release('3')
-    interruptible_wait_until(1)
-    keyboard.press_and_release('2')
-    interruptible_wait_until(1)
+    interruptible_sleep(1)
+    keyboard.press_and_release("é")
+    interruptible_sleep(1)
+    keyboard.press_and_release("&")
+    interruptible_sleep(2)
+
+def fight_attirance() -> None:
+    interruptible_sleep(1)
+    keyboard.press_and_release("&")
+    interruptible_sleep(1)
+
+def defend_wait(time: int) -> None:
+    time_wait = 0
+    while time_wait < time:
+        time_wait += 8
+        interruptible_sleep(8)
+        keyboard.press_and_release("&")
 
 def peche_ocr():
     """Peche with OCR method"""
 
-    interruptible_wait_until(1)
+    interruptible_sleep(1)
     img = take_screen_zone()
     texts: list[str] = predict_text(img)
+    print(texts)
 
     # INFO: Possibility to fish
-    if search_word_in_list(search_word="pecher", words_list=texts):
+    if search_word_in_list(search_words=["pecher", "p&cher","echer","cher"], words_list=texts):
         keyboard.press_and_release('e')
 
         # INFO: 5 secondes to check 'ferrage'
@@ -37,18 +49,18 @@ def peche_ocr():
 
             # INFO: if the screenshot is same wait and take new screenshot
             if previous_frame is not None and np.array_equal(img, previous_frame):
-                interruptible_wait_until(0.2)
+                interruptible_sleep(0.2)
                 continue
             previous_frame = img
             texts: list[str] = predict_text(img)
-            if search_word_in_list(search_word="fer", words_list=texts):
+            if search_word_in_list(search_words=["fer", "rer", "err"], words_list=texts):
                 keyboard.press_and_release('e')
                 # break
                 return True
-            interruptible_wait_until(0.2)
+            interruptible_sleep(0.2)
 
     else: 
         # INFO: No fish found
-        # interruptible_wait_until(10)
+        # interruptible_sleep(10)
         return False
 

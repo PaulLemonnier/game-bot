@@ -5,17 +5,15 @@ import keyboard
 from time import sleep
 from paddleocr import PaddleOCR
 
-SCREENSHOTS_FOLDER_PATH = "src/data/screenshots/"
-SCREENSHOT_REGION = {"left": 888, "top": 873, "width": 80, "height": 26}
-POLL_INTERVAL_SECONDS = 0.2
-
 import cv2
 import mss
 import numpy as np
 from time import sleep
 from paddleocr import PaddleOCR
 
-SCREENSHOT_REGION = {"left": 888, "top": 873, "width": 80, "height": 26} # INFO: Work button
+SCREENSHOTS_FOLDER_PATH = "src/data/screenshots/"
+# SCREENSHOT_REGION = {"left": 888, "top": 873, "width": 80, "height": 26} # INFO: Work button base
+SCREENSHOT_REGION = {"left": 885, "top": 822, "width": 90, "height": 26} # INFO: Work button with effects
 POLL_INTERVAL_SECONDS = 0.2
 
 def persistent_zone_text_prediction(zone: dict[str, int]=SCREENSHOT_REGION) -> None:
@@ -55,6 +53,9 @@ def take_screen_zone(zone: dict[str, int]=SCREENSHOT_REGION) -> cv2.cvtColor:
     with mss.MSS() as sct:
         screenshot = sct.grab(zone)
         image = cv2.cvtColor(np.asarray(screenshot), cv2.COLOR_BGRA2BGR)
+        # INFO: To write image
+        # SCREENSHOTS_PATH = SCREENSHOTS_FOLDER_PATH + f"test.png"
+        # cv2.imwrite(SCREENSHOTS_PATH, image)
         return image
 
 
@@ -92,17 +93,15 @@ def read_zone(zone: dict[str, int]=SCREENSHOT_REGION) -> list[str]:
     image = cv2.cvtColor(np.asarray(screenshot), cv2.COLOR_BGRA2BGR)
 
     # INFO: To write image
-    # SCREENSHOTS_PATH = SCREENSHOTS_FOLDER_PATH + f"test.png"
-    # cv2.imwrite(SCREENSHOTS_PATH, image)
+    SCREENSHOTS_PATH = SCREENSHOTS_FOLDER_PATH + f"test.png"
+    cv2.imwrite(SCREENSHOTS_PATH, image)
 
     results = ocr.predict(image)
 
     texts = [text for page in results
              for text in page["rec_texts"]] # INFO: ["rec_scores"] for confidence score
-    
+    print(texts)
     return texts
-
-
 
 
 # python -m src.ocr
