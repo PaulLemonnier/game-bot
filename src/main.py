@@ -60,7 +60,6 @@ def main_for_peche_amakna():
     """
     Se rendre en 9,18 et aller dans le renfoncement de l'étang
     """
-    # move_bot = load_json("zqsde_move_peche_amakna_bot.json")
     
     fight()
     go_to_fleur()
@@ -122,7 +121,7 @@ def main_for_peche_amakna():
         keyboard.release("s")
         interruptible_sleep(0.5)
         keyboard.press("d")
-        interruptible_sleep(1.4)
+        interruptible_sleep(1.6)
         keyboard.release("d")
         fight()
 
@@ -140,7 +139,7 @@ def main_for_peche_amakna():
         keyboard.press("q")
         interruptible_sleep(3)
         keyboard.release("q")
-        defend_wait(150)
+        defend_wait(60)
         # keyboard.press_and_release("à")
 
 
@@ -169,4 +168,4 @@ def main():
 
 main()
 # SCRIPT EXECUTION
-# COMMAND: python -m src.main.py
+# COMMAND: python -m src.main

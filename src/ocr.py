@@ -12,8 +12,8 @@ from time import sleep
 from paddleocr import PaddleOCR
 
 SCREENSHOTS_FOLDER_PATH = "src/data/screenshots/"
-# SCREENSHOT_REGION = {"left": 888, "top": 873, "width": 80, "height": 26} # INFO: Work button base
-SCREENSHOT_REGION = {"left": 885, "top": 822, "width": 90, "height": 26} # INFO: Work button with effects
+SCREENSHOT_REGION = {"left": 885, "top": 873, "width": 90, "height": 26} # INFO: Work button base
+# SCREENSHOT_REGION = {"left": 885, "top": 822, "width": 90, "height": 26} # INFO: Work button with effects
 POLL_INTERVAL_SECONDS = 0.2
 
 def persistent_zone_text_prediction(zone: dict[str, int]=SCREENSHOT_REGION) -> None:
