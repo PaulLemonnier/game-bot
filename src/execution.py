@@ -1,7 +1,7 @@
 from time import perf_counter
 import keyboard
 
-from src.system import interruptible_sleep, interruptible_wait_until
+from src.system import interruptible_wait_until
 
 def execute_move(move: dict[str, any]) -> None:
     """

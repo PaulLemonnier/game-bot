@@ -2,7 +2,7 @@
 
 import keyboard
 
-from src.system import launch_loop, interruptible_wait_until, interruptible_sleep
+from src.system import launch_loop, interruptible_sleep
 from src.listener import get_zqsde_move
 from src.execution import execute_move, execute_inverse_move
 from src.helpers import load_json
@@ -18,7 +18,7 @@ def main_for_bois_cereales():
     """
     move_bois = load_json("zqsde_move_bois.json")
     execute_move(move=move_bois)
-    interruptible_wait_until(6)
+    interruptible_sleep(6)
     move_coin = load_json("zqsde_move_back_coin.json")
     execute_move(move=move_coin)
     # move_cereales = load_json("zqsde_move_cereales.json")
@@ -70,77 +70,62 @@ def main_for_peche_amakna():
     keyboard.release("z")
     fight()
 
-    list_is_fish = []
-    is_fish = peche_ocr()
-    list_is_fish.append(is_fish)
+    
+    list_is_fish = [peche_ocr()]
     while any(list_is_fish[-3:]):
-        is_fish = peche_ocr()
-        list_is_fish.append(is_fish)
+        list_is_fish.append(peche_ocr())
         fight_attirance()
 
-    if not any(list_is_fish[-3:]):
-        fight()
-        go_to_fleur()
+    fight()
+    go_to_fleur()
 
-        interruptible_sleep(1)
-        keyboard.press("s")
-        interruptible_sleep(2)
-        keyboard.release("s")
-        fight()
+    interruptible_sleep(1)
+    keyboard.press("s")
+    interruptible_sleep(2)
+    keyboard.release("s")
+    fight()
 
-    list_is_fish = []
-    is_fish = peche_ocr()
-    list_is_fish.append(is_fish)
+    list_is_fish = [peche_ocr()]
     while any(list_is_fish[-3:]):
-        is_fish = peche_ocr()
-        list_is_fish.append(is_fish)
+        list_is_fish.append(peche_ocr())
         fight_attirance()
     
-    if not any(list_is_fish[-3:]):
         
-        go_to_fleur()
-        interruptible_sleep(1)
-        keyboard.press("d")
-        interruptible_sleep(1.5)
-        keyboard.release("d")
-        fight()
+    go_to_fleur()
+    interruptible_sleep(1)
+    keyboard.press("d")
+    interruptible_sleep(1.5)
+    keyboard.release("d")
+    fight()
 
-    list_is_fish = []
-    is_fish = peche_ocr()
-    list_is_fish.append(is_fish)
+    list_is_fish = [peche_ocr()]
     while any(list_is_fish[-3:]):
-        is_fish = peche_ocr()
-        list_is_fish.append(is_fish)
-        fight_attirance()
-    
-    if not any(list_is_fish[-3:]):
-        go_to_fleur()
-        interruptible_sleep(1)
-        keyboard.press("s")
-        interruptible_sleep(2)
-        keyboard.release("s")
-        interruptible_sleep(0.5)
-        keyboard.press("d")
-        interruptible_sleep(1.6)
-        keyboard.release("d")
-        fight()
-
-    list_is_fish = []
-    is_fish = peche_ocr()
-    list_is_fish.append(is_fish)
-    while any(list_is_fish[-3:]):
-        is_fish = peche_ocr()
-        list_is_fish.append(is_fish)
+        list_is_fish.append(peche_ocr())
         fight_attirance()
 
-    if not any(list_is_fish[-3:]):
-        fight()
-        interruptible_sleep(1)
-        keyboard.press("q")
-        interruptible_sleep(3)
-        keyboard.release("q")
-        defend_wait(60)
-        # keyboard.press_and_release("à")
+
+    go_to_fleur()
+    interruptible_sleep(1)
+    keyboard.press("s")
+    interruptible_sleep(2)
+    keyboard.release("s")
+    interruptible_sleep(0.5)
+    keyboard.press("d")
+    interruptible_sleep(1.6)
+    keyboard.release("d")
+    fight()
+
+    list_is_fish = [peche_ocr()]
+    while any(list_is_fish[-3:]):
+        list_is_fish.append(peche_ocr())
+        fight_attirance()
+
+    fight()
+    interruptible_sleep(1)
+    keyboard.press("q")
+    interruptible_sleep(3)
+    keyboard.release("q")
+    defend_wait(30)
 
 
 

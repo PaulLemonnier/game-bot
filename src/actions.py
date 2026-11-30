@@ -24,8 +24,8 @@ def fight_attirance() -> None:
 def defend_wait(time: int) -> None:
     time_wait = 0
     while time_wait < time:
-        time_wait += 8
-        interruptible_sleep(8)
+        time_wait += 7
+        interruptible_sleep(7)
         keyboard.press_and_release("&")
 
 def peche_ocr():
