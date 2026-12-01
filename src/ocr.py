@@ -21,7 +21,7 @@ OCR = PaddleOCR(
 
 SCT = mss.MSS()
 
-def take_screen_zone(zone: dict[str, int]=SCREENSHOT_REGION) -> cv2.cvtColor:
+def take_screen_zone(zone: dict[str, int]=SCREENSHOT_REGION) -> np.ndarray:
     """Take screenshot of a zone and return cv2 array image"""
 
     # screenshot = SCT.grab(sct.monitors[1]) # INFO: to screen entire screen
@@ -38,7 +38,7 @@ def take_screen_zone(zone: dict[str, int]=SCREENSHOT_REGION) -> cv2.cvtColor:
     return image
 
 
-def predict_text(image: cv2.cvtColor) -> list[str]:
+def predict_text(image: np.ndarray) -> list[str]:
     """Predict text on a cv2 array image"""
     results = OCR.predict(image)
     texts = [text for page in results for text in page["rec_texts"]]

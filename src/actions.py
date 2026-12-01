@@ -28,6 +28,14 @@ def defend_wait(time: int) -> None:
         interruptible_sleep(7)
         keyboard.press_and_release("&")
 
+def move(key: str, duration: float, sleep_before: float = 0.2, sleep_after: float = 0.2) -> None:
+    """Move with key for duration"""
+    interruptible_sleep(sleep_before)
+    keyboard.press(key)
+    interruptible_sleep(duration)
+    keyboard.release(key)
+    interruptible_sleep(sleep_after)
+
 def peche_ocr():
     """Peche with OCR method"""
 

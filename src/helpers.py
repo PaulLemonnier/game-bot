@@ -40,3 +40,4 @@ def search_word_in_list(search_words: list[str], words_list: list[str]) -> bool:
         for search in normalized_search_words
         for word in normalized_words
     )
+

@@ -6,7 +6,7 @@ from src.system import launch_loop, interruptible_sleep
 from src.listener import get_zqsde_move
 from src.execution import execute_move, execute_inverse_move
 from src.helpers import load_json
-from src.actions import collect, fight, peche_ocr, fight_attirance, defend_wait
+from src.actions import collect, fight, peche_ocr, fight_attirance, defend_wait, move
 from src.ocr import take_screen_zone, predict_text
 from src.click_move import go_to_fleur
 
@@ -31,29 +31,23 @@ def main_for_peche_astrub():
     """
     move_top = load_json("zqsde_move_peche_top.json")
     move_bot = load_json("zqsde_move_peche_bot.json")
-    list_is_fish = []
 
     interruptible_sleep(1)
-    is_fish = peche_ocr()
-    list_is_fish.append(is_fish)
+    list_is_fish = [peche_ocr()]
     while any(list_is_fish[-3:]):
         is_fish = peche_ocr()
         list_is_fish.append(is_fish)
 
-    if not any(list_is_fish[-3:]):
-        execute_move(move=move_bot)
-        interruptible_sleep(2)
+    execute_move(move=move_bot)
+    interruptible_sleep(2)
 
-    list_is_fish = []
-    is_fish = peche_ocr()
-    list_is_fish.append(is_fish)
+    list_is_fish = [peche_ocr()]
     while any(list_is_fish[-3:]):
         is_fish = peche_ocr()
         list_is_fish.append(is_fish)
     
-    if not any(list_is_fish[-3:]):
-        execute_move(move=move_top)
-        interruptible_sleep(120)
+    execute_move(move=move_top)
+    interruptible_sleep(120)
 
 
 def main_for_peche_amakna():
@@ -65,9 +59,7 @@ def main_for_peche_amakna():
     go_to_fleur()
 
     interruptible_sleep(1)
-    keyboard.press("z")
-    interruptible_sleep(0.3)
-    keyboard.release("z")
+    move(key="z", duration=0.3, sleep_before=1, sleep_after=0)
     fight()
 
     
@@ -79,10 +71,7 @@ def main_for_peche_amakna():
     fight()
     go_to_fleur()
 
-    interruptible_sleep(1)
-    keyboard.press("s")
-    interruptible_sleep(2)
-    keyboard.release("s")
+    move(key="s", duration=2, sleep_before=1, sleep_after=0)
     fight()
 
     list_is_fish = [peche_ocr()]
@@ -92,10 +81,7 @@ def main_for_peche_amakna():
     
         
     go_to_fleur()
-    interruptible_sleep(1)
-    keyboard.press("d")
-    interruptible_sleep(1.5)
-    keyboard.release("d")
+    move(key="d", duration=1.5, sleep_before=1, sleep_after=0)
     fight()
 
     list_is_fish = [peche_ocr()]
@@ -106,13 +92,8 @@ def main_for_peche_amakna():
 
     go_to_fleur()
     interruptible_sleep(1)
-    keyboard.press("s")
-    interruptible_sleep(2)
-    keyboard.release("s")
-    interruptible_sleep(0.5)
-    keyboard.press("d")
-    interruptible_sleep(1.6)
-    keyboard.release("d")
+    move(key="s", duration=2, sleep_before=1, sleep_after=0)
+    move(key="d", duration=1.6, sleep_before=0.5, sleep_after=0)
     fight()
 
     list_is_fish = [peche_ocr()]
@@ -121,10 +102,7 @@ def main_for_peche_amakna():
         fight_attirance()
 
     fight()
-    interruptible_sleep(1)
-    keyboard.press("q")
-    interruptible_sleep(3)
-    keyboard.release("q")
+    move(key="q", duration=3, sleep_before=1, sleep_after=0)
     defend_wait(30)
 
 
@@ -143,9 +121,9 @@ def main():
     # execute_inverse_move(move=MOVE)
     # interruptible_wait_until(120)
 
-    # main_for_bois_cereales()
+    main_for_bois_cereales()
     # main_for_peche_astrub()
-    main_for_peche_amakna()
+    # main_for_peche_amakna()
 
     # BASIC COLLECT
     # collect()

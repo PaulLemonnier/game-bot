@@ -12,8 +12,8 @@ def launch_loop(func):
         STOP_EVENT.set()
 
     def wrapper(*args, **kwargs):
-        linstener = threading.Thread(target=ctrl_listener, daemon=True)
-        linstener.start()
+        listener = threading.Thread(target=ctrl_listener, daemon=True)
+        listener.start()
 
         print("Wait for start with ALT GR")
         keyboard.wait('alt gr')
@@ -37,11 +37,13 @@ def interruptible_sleep(seconds: float):
         if STOP_EVENT.is_set():
             return
         remaining_time = end_time - perf_counter()
-        sleep(min(max(remaining_time, 0.0), 0.005))
+        sleep(min(max(remaining_time, 0.0), 0.05))
 
 def interruptible_wait_until(target_time: float) -> bool:
     """
-    Sleep for a specified duration, but can be interrupted by pressing the 'ctrl' key.
+    Sleep for a specified duration.
+    Count start outside the function and target time count the time of the function execution.
+    can be interrupted by pressing the 'ctrl' key.
 
     Args:
         target_time (float): The time to wait until.
