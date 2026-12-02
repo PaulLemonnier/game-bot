@@ -70,5 +70,31 @@ def persistent_zone_text_prediction(zone: dict[str, int]=SCREENSHOT_REGION) -> N
             print(texts)
             previous_texts = texts
 
+
+
+def test_read_image() -> None:
+    """Take screenshot of a zone and return cv2 array image"""
+
+    # screenshot = SCT.grab(sct.monitors[1]) # INFO: to screen entire screen
+    screenshot_path = SCREENSHOTS_FOLDER_PATH + "texte_salle_dc_texture.png"
+    screenshot = cv2.imread(screenshot_path)
+
+    gray = cv2.cvtColor(np.asarray(screenshot), cv2.COLOR_BGR2GRAY)
+
+    # image = cv2.resize(np.asarray(screenshot), None, fx=2, fy=2, interpolation=cv2.INTER_LANCZOS4)
+    # clahe = cv2.createCLAHE(clipLimit=3.0, tileGridSize=(8,8))
+    # contraste = clahe.apply(gray)
+    # tophat = cv2.morphologyEx(contraste, cv2.MORPH_TOPHAT, cv2.getStructuringElement(cv2.MORPH_RECT, (15,15)))
+    # thresh = cv2.adaptiveThreshold(contraste, 255, cv2.ADAPTIVE_THRESH_GAUSSIAN_C, cv2.THRESH_BINARY_INV, 31, -8)
+    # _, thresh = cv2.threshold(gray, 0, 255, cv2.THRESH_BINARY_INV + cv2.THRESH_OTSU)
+    # denoised = cv2.medianBlur(thresh, 3)
+    # kernel = np.ones((2,2), np.uint8)
+    # clean = cv2.morphologyEx(thresh, cv2.MORPH_OPEN, kernel)
+
+    print("V1")
+    print(predict_text(np.asarray(screenshot)))
+
+# test_read_image()
+
 # EXECUTION
 # python -m src.ocr

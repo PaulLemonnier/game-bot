@@ -1,6 +1,8 @@
-import keyboard
 import numpy as np
 from time import perf_counter
+import keyboard
+import pyautogui
+
 from src.system import interruptible_sleep
 from src.ocr import take_screen_zone, predict_text
 from src.helpers import search_word_in_list
@@ -20,6 +22,23 @@ def fight_attirance() -> None:
     interruptible_sleep(1)
     keyboard.press_and_release("&")
     interruptible_sleep(1)
+
+def fight_intensive() -> None:
+    interruptible_sleep(0.2)
+    pyautogui.click(x=787, y=962) # pied du sacrieur
+    interruptible_sleep(0.5)
+    pyautogui.click(x=1125, y=962) # cac
+    interruptible_sleep(0.2)
+    keyboard.press_and_release("é") # épée volante
+    interruptible_sleep(0.2)
+    pyautogui.click(x=787, y=962) # pied du sacrieur
+    interruptible_sleep(0.5)
+    keyboard.press_and_release("&") # attirance
+    interruptible_sleep(0.2)
+    pyautogui.click(x=990, y=962) # afflux
+    # interruptible_sleep(0.4)
+    # pyautogui.click(x=1060, y=962) # punition
+    
 
 def defend_wait(time: int) -> None:
     time_wait = 0

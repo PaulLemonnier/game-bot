@@ -69,14 +69,12 @@ def go_to_fleur() -> bool:
         interruptible_sleep(1)
         return False
 
+
 # @launch_loop
 # def main():
-
 #     keyboard.wait("a")
-#     if go_to_fleur():
-#         print("fleur")
-
-
+#     if go_to_test():
+#         print("sortie")
 # main()
 
 # python -m src.click_move

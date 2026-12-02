@@ -36,8 +36,7 @@ def interruptible_sleep(seconds: float):
     while perf_counter() < end_time:
         if STOP_EVENT.is_set():
             return
-        remaining_time = end_time - perf_counter()
-        sleep(min(max(remaining_time, 0.0), 0.05))
+        sleep(0.01)
 
 def interruptible_wait_until(target_time: float) -> bool:
     """
