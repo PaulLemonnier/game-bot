@@ -69,6 +69,11 @@ def go_to_fleur() -> bool:
         interruptible_sleep(1)
         return False
 
+def find_image(image_name: str, confidence: float=0.8):
+    try:
+        return pyautogui.locateOnScreen(BASE_IMAGE_PATH + image_name, confidence=confidence, grayscale=True)
+    except pyautogui.ImageNotFoundException:
+        return None
 
 # @launch_loop
 # def main():

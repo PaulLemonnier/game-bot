@@ -20,9 +20,11 @@ def launch_loop(func):
         print("START PROCESS")
         sleep(0.5)
 
+        loop_count = 0
         while not STOP_EVENT.is_set():
+            loop_count += 1
             func(*args, **kwargs)
-
+        print(f"LOOP: {loop_count}")
     return wrapper
 
 def interruptible_sleep(seconds: float):
@@ -36,7 +38,7 @@ def interruptible_sleep(seconds: float):
     while perf_counter() < end_time:
         if STOP_EVENT.is_set():
             return
-        sleep(0.01)
+        sleep(0.05)
 
 def interruptible_wait_until(target_time: float) -> bool:
     """

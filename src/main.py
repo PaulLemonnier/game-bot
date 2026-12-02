@@ -10,7 +10,8 @@ from src.execution import execute_move, execute_inverse_move
 from src.helpers import load_json
 from src.actions import collect, fight, peche_ocr, fight_attirance, defend_wait, move, fight_intensive
 from src.ocr import take_screen_zone, predict_text
-from src.click_move import go_to_fleur
+from src.click_move import go_to_fleur, find_image
+from src.system import STOP_EVENT
 
 BASE_IMAGE_PATH = "src/data/screenshots/"
 
@@ -114,26 +115,22 @@ def main_for_peche_amakna():
 def main_for_dj_dc():
 
     # ENTREE
-    try:
-        pos_entrer = pyautogui.locateOnScreen(BASE_IMAGE_PATH + "bouton_entrer_dc.png", confidence=0.95, grayscale=True)
-    except pyautogui.ImageNotFoundException:
-        pos_entrer = None
+    interruptible_sleep(1)
 
+    pos_entrer = find_image(image_name="bouton_entrer_dc.png", confidence=0.8)
     if pos_entrer:
         pyautogui.click(pyautogui.center(pos_entrer))
-    interruptible_sleep(2)
+
 
     # SALLE 1
-    move(key="d", duration=3, sleep_before=0, sleep_after=0.2)
+    move(key="d", duration=3, sleep_before=2, sleep_after=0.2)
 
     pos_sortie_salle = None
-    while not pos_sortie_salle:
-        try:
-            pos_sortie_salle = pyautogui.locateOnScreen(BASE_IMAGE_PATH + "sortie_salle_1_dc.png", confidence=0.95, grayscale=True)
-        except pyautogui.ImageNotFoundException:
-            pos_sortie_salle = None
+    while not pos_sortie_salle and not STOP_EVENT.is_set():
+        pos_sortie_salle = find_image(image_name="sortie_salle_1_dc.png", confidence=0.9)
         if not pos_sortie_salle:
             fight_intensive()
+            move(key="z", duration=0.2, sleep_before=0, sleep_after=0.2)
     interruptible_sleep(1)
     pyautogui.click(pyautogui.center(pos_sortie_salle))
     interruptible_sleep(3)
@@ -143,30 +140,26 @@ def main_for_dj_dc():
     move(key="d", duration=3, sleep_before=0, sleep_after=0.2)
     
     pos_sortie_salle = None
-    while not pos_sortie_salle:
-        try:
-            pos_sortie_salle = pyautogui.locateOnScreen(BASE_IMAGE_PATH + "sortie_salle_2_dc.png", confidence=0.95, grayscale=True)
-        except pyautogui.ImageNotFoundException:
-            pos_sortie_salle = None
+    while not pos_sortie_salle and not STOP_EVENT.is_set():
+        pos_sortie_salle = find_image(image_name="sortie_salle_2_dc.png", confidence=0.9)
         if not pos_sortie_salle:
             fight_intensive()
+            move(key="z", duration=0.2, sleep_before=0, sleep_after=0.1)
+            move(key="d", duration=0.2, sleep_before=0, sleep_after=0.2)
 
     interruptible_sleep(1)
     pyautogui.click(pyautogui.center(pos_sortie_salle))
     interruptible_sleep(3)
 
     # SALLE 3
-    move(key="d", duration=3.5, sleep_before=0, sleep_after=0.2)
+    move(key="d", duration=4, sleep_before=0, sleep_after=0.2)
 
     fight_duration = 20
     end_time = perf_counter() + fight_duration
     while perf_counter() < end_time:
         fight_intensive()
 
-    try:
-        pos_sortie_salle = pyautogui.locateOnScreen(BASE_IMAGE_PATH + "sortie_salle_3_dc.png", confidence=0.9, grayscale=True)
-    except pyautogui.ImageNotFoundException:
-        pos_sortie_salle = None
+    pos_sortie_salle = find_image(image_name="sortie_salle_3_dc.png", confidence=0.9)
     
     pyautogui.click(pyautogui.center(pos_sortie_salle))
     interruptible_sleep(3)
@@ -175,11 +168,8 @@ def main_for_dj_dc():
     move(key="d", duration=3.5, sleep_before=0, sleep_after=0.2)
 
     pos_sortie_salle = None
-    while not pos_sortie_salle:
-        try:
-            pos_sortie_salle = pyautogui.locateOnScreen(BASE_IMAGE_PATH + "sortie_salle_4_dc.png", confidence=0.95, grayscale=True)
-        except pyautogui.ImageNotFoundException:
-            pos_sortie_salle = None
+    while not pos_sortie_salle and not STOP_EVENT.is_set():
+        pos_sortie_salle = find_image(image_name="sortie_salle_4_dc.png", confidence=0.95)
         if not pos_sortie_salle:
             fight_intensive()
 
@@ -188,16 +178,12 @@ def main_for_dj_dc():
     interruptible_sleep(3)
 
     
-
     # SALLE 5 (BOSS)
     move(key="d", duration=2.2, sleep_before=0, sleep_after=0.5)
     
     pos_sortie_salle = None
-    while not pos_sortie_salle:
-        try:
-            pos_sortie_salle = pyautogui.locateOnScreen(BASE_IMAGE_PATH + "coffre_salle_5_dc.png", confidence=0.8, grayscale=True)
-        except pyautogui.ImageNotFoundException:
-            pos_sortie_salle = None
+    while not pos_sortie_salle and not STOP_EVENT.is_set():
+        pos_sortie_salle = find_image(image_name="coffre_salle_5_dc.png", confidence=0.8)
         if not pos_sortie_salle:
             fight_intensive()
 
@@ -213,9 +199,9 @@ def main_for_dj_dc():
 
 # MOVE = load_json("zqsde_move_bois2.json")
 
+
 @launch_loop
 def main():
-
     # LISTENER PART
     # get_zqsde_move(name="peche_top")
 
@@ -232,7 +218,7 @@ def main():
 
     # BASIC COLLECT
     # collect()
-
+    
 
 main()
 # SCRIPT EXECUTION
