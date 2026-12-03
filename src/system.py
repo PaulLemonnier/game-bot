@@ -23,8 +23,9 @@ def launch_loop(func):
         loop_count = 0
         while not STOP_EVENT.is_set():
             loop_count += 1
+            print(f"LOOP: {loop_count}")
             func(*args, **kwargs)
-        print(f"LOOP: {loop_count}")
+        
     return wrapper
 
 def interruptible_sleep(seconds: float):

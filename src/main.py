@@ -29,30 +29,6 @@ def main_for_bois_cereales():
     move_cereales = load_json("zqsde_move_cereales2.json")
     execute_move(move=move_cereales)
 
-def main_for_peche_astrub():
-    """
-    Se rendre à Astrub et aller au milieu du lac
-    """
-    move_top = load_json("zqsde_move_peche_top.json")
-    move_bot = load_json("zqsde_move_peche_bot.json")
-
-    interruptible_sleep(1)
-    list_is_fish = [peche_ocr()]
-    while any(list_is_fish[-3:]):
-        is_fish = peche_ocr()
-        list_is_fish.append(is_fish)
-
-    execute_move(move=move_bot)
-    interruptible_sleep(2)
-
-    list_is_fish = [peche_ocr()]
-    while any(list_is_fish[-3:]):
-        is_fish = peche_ocr()
-        list_is_fish.append(is_fish)
-    
-    execute_move(move=move_top)
-    interruptible_sleep(120)
-
 
 def main_for_peche_amakna():
     """
@@ -123,25 +99,24 @@ def main_for_dj_dc():
 
 
     # SALLE 1
-    move(key="d", duration=3, sleep_before=2, sleep_after=0.2)
+    move(key="d", duration=2.5, sleep_before=2, sleep_after=0.2)
 
     pos_sortie_salle = None
     while not pos_sortie_salle and not STOP_EVENT.is_set():
-        pos_sortie_salle = find_image(image_name="sortie_salle_1_dc.png", confidence=0.9)
+        pos_sortie_salle = find_image(image_name="sortie_salle_1_dc.png", confidence=0.95)
         if not pos_sortie_salle:
             fight_intensive()
             move(key="z", duration=0.2, sleep_before=0, sleep_after=0.2)
     interruptible_sleep(1)
     pyautogui.click(pyautogui.center(pos_sortie_salle))
-    interruptible_sleep(3)
 
 
     # SALLE 2
-    move(key="d", duration=3, sleep_before=0, sleep_after=0.2)
+    move(key="d", duration=3, sleep_before=3, sleep_after=0.2)
     
     pos_sortie_salle = None
     while not pos_sortie_salle and not STOP_EVENT.is_set():
-        pos_sortie_salle = find_image(image_name="sortie_salle_2_dc.png", confidence=0.9)
+        pos_sortie_salle = find_image(image_name="sortie_salle_2_dc.png", confidence=0.95)
         if not pos_sortie_salle:
             fight_intensive()
             move(key="z", duration=0.2, sleep_before=0, sleep_after=0.1)
@@ -149,37 +124,33 @@ def main_for_dj_dc():
 
     interruptible_sleep(1)
     pyautogui.click(pyautogui.center(pos_sortie_salle))
-    interruptible_sleep(3)
 
     # SALLE 3
-    move(key="d", duration=4, sleep_before=0, sleep_after=0.2)
+    move(key="d", duration=3.5, sleep_before=3, sleep_after=0.2)
 
-    fight_duration = 20
+    fight_duration = 16
     end_time = perf_counter() + fight_duration
-    while perf_counter() < end_time:
+    while perf_counter() < end_time and not STOP_EVENT.is_set():
         fight_intensive()
 
     pos_sortie_salle = find_image(image_name="sortie_salle_3_dc.png", confidence=0.9)
-    
     pyautogui.click(pyautogui.center(pos_sortie_salle))
-    interruptible_sleep(3)
 
     # SALLE 4
-    move(key="d", duration=3.5, sleep_before=0, sleep_after=0.2)
+    move(key="d", duration=4, sleep_before=3, sleep_after=0.2)
 
     pos_sortie_salle = None
     while not pos_sortie_salle and not STOP_EVENT.is_set():
-        pos_sortie_salle = find_image(image_name="sortie_salle_4_dc.png", confidence=0.95)
+        pos_sortie_salle = find_image(image_name="sortie_salle_4_dc.png", confidence=0.9)
         if not pos_sortie_salle:
             fight_intensive()
 
     interruptible_sleep(1)
     pyautogui.click(pyautogui.center(pos_sortie_salle))
-    interruptible_sleep(3)
 
     
     # SALLE 5 (BOSS)
-    move(key="d", duration=2.2, sleep_before=0, sleep_after=0.5)
+    move(key="d", duration=2.2, sleep_before=3, sleep_after=0.5)
     
     pos_sortie_salle = None
     while not pos_sortie_salle and not STOP_EVENT.is_set():
@@ -190,10 +161,10 @@ def main_for_dj_dc():
     interruptible_sleep(1)
     pyautogui.click(pyautogui.center(pos_sortie_salle))
     interruptible_sleep(2)
-    pyautogui.click(x=956, y=692)
+    pyautogui.click(x=956, y=692) # Bouton "Récupérer butin"
 
     move(key="q", duration=1, sleep_before=3, sleep_after=0)
-    move(key="d", duration=1.5, sleep_before=0.5, sleep_after=1)
+    move(key="d", duration=1.5, sleep_before=0.2, sleep_after=0)
     
 
 
@@ -205,19 +176,11 @@ def main():
     # LISTENER PART
     # get_zqsde_move(name="peche_top")
 
-    # EXECUTION PART
-    # execute_move(move=MOVE)
-    # interruptible_wait_until(2)
-    # execute_inverse_move(move=MOVE)
-    # interruptible_wait_until(120)
 
     # main_for_bois_cereales()
     # main_for_peche_astrub()
     # main_for_peche_amakna()
     main_for_dj_dc()
-
-    # BASIC COLLECT
-    # collect()
     
 
 main()
