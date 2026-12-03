@@ -42,7 +42,7 @@ def search_word_in_list(search_words: list[str], words_list: list[str]) -> bool:
         for word in normalized_words
     )
 
-def get_zone():
+def get_zone() -> dict[str,int]:
     """Get zone coordinates by clicking on the top left and bottom right corners of the zone."""
     print("Click on the top left corner of the zone to capture.")
     mouse.wait(button="left")
@@ -50,4 +50,9 @@ def get_zone():
     print("Click on the bottom right corner of the zone to capture.")
     mouse.wait(button="right")
     x2, y2 = mouse.get_position()
+    print({"x1": x1, "y1": y1, "width": x2-x1, "height": y2-y1})
+    print((x1, y1, x2-x1, y2-y1))
     return {"x1": x1, "y1": y1, "width": x2-x1, "height": y2-y1}
+
+
+print(get_zone())

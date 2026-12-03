@@ -93,7 +93,7 @@ def main_for_dj_dc():
     # ENTREE
     interruptible_sleep(1)
 
-    pos_entrer = find_image(image_name="bouton_entrer_dc.png", confidence=0.8)
+    pos_entrer = find_image(image_name="bouton_entrer_dc.png", confidence=0.8, region=(1191, 714, 294, 144))
     if pos_entrer:
         pyautogui.click(pyautogui.center(pos_entrer))
 
@@ -107,22 +107,22 @@ def main_for_dj_dc():
         pos_sortie_salle = find_image(image_name="sortie_salle_1_dc.png", confidence=0.95)
         if not pos_sortie_salle:
             fight_intensive()
-            move(key="z", duration=0.2, sleep_before=0, sleep_after=0.2)
+            move(key="z", duration=0.1, sleep_before=0, sleep_after=0.1)
     interruptible_sleep(1)
     pyautogui.click(pyautogui.center(pos_sortie_salle))
 
 
     # SALLE 2
     logger.info("SALLE 2")
-    move(key="d", duration=3, sleep_before=3, sleep_after=0.2)
+    move(key="d", duration=2.5, sleep_before=3, sleep_after=0.2)
     
     pos_sortie_salle = None
     while not pos_sortie_salle and not STOP_EVENT.is_set():
         pos_sortie_salle = find_image(image_name="sortie_salle_2_dc.png", confidence=0.95)
         if not pos_sortie_salle:
             fight_intensive()
-            move(key="z", duration=0.2, sleep_before=0, sleep_after=0.1)
-            move(key="d", duration=0.2, sleep_before=0, sleep_after=0.2)
+            move(key="z", duration=0.2, sleep_before=0, sleep_after=0)
+            move(key="d", duration=0.2, sleep_before=0, sleep_after=0.1)
 
     interruptible_sleep(1)
     pyautogui.click(pyautogui.center(pos_sortie_salle))
