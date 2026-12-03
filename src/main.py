@@ -4,14 +4,14 @@ import keyboard
 import pyautogui
 from time import perf_counter
 
-from src.system import launch_loop, interruptible_sleep
+from src.system import launch_loop, interruptible_sleep, STOP_EVENT
 from src.listener import get_zqsde_move
 from src.execution import execute_move, execute_inverse_move
 from src.helpers import load_json
 from src.actions import collect, fight, peche_ocr, fight_attirance, defend_wait, move, fight_intensive
-from src.ocr import take_screen_zone, predict_text
 from src.click_move import go_to_fleur, find_image
-from src.system import STOP_EVENT
+from src.logger import logger
+
 
 BASE_IMAGE_PATH = "src/data/screenshots/"
 
@@ -99,6 +99,7 @@ def main_for_dj_dc():
 
 
     # SALLE 1
+    logger.info("SALLE 1")
     move(key="d", duration=2.5, sleep_before=2, sleep_after=0.2)
 
     pos_sortie_salle = None
@@ -112,6 +113,7 @@ def main_for_dj_dc():
 
 
     # SALLE 2
+    logger.info("SALLE 2")
     move(key="d", duration=3, sleep_before=3, sleep_after=0.2)
     
     pos_sortie_salle = None
@@ -126,6 +128,7 @@ def main_for_dj_dc():
     pyautogui.click(pyautogui.center(pos_sortie_salle))
 
     # SALLE 3
+    logger.info("SALLE 3")
     move(key="d", duration=3.5, sleep_before=3, sleep_after=0.2)
 
     fight_duration = 16
@@ -137,6 +140,7 @@ def main_for_dj_dc():
     pyautogui.click(pyautogui.center(pos_sortie_salle))
 
     # SALLE 4
+    logger.info("SALLE 4")
     move(key="d", duration=4, sleep_before=3, sleep_after=0.2)
 
     pos_sortie_salle = None
@@ -150,6 +154,7 @@ def main_for_dj_dc():
 
     
     # SALLE 5 (BOSS)
+    logger.info("SALLE 5")
     move(key="d", duration=2.2, sleep_before=3, sleep_after=0.5)
     
     pos_sortie_salle = None
