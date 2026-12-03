@@ -1,57 +1,15 @@
 import pyautogui
 import keyboard
 
-from src.system import STOP_EVENT, launch_loop, interruptible_sleep
+from src.system import launch_loop, interruptible_sleep
 
 BASE_IMAGE_PATH = "src/data/screenshots/"
 
-def base():
-    position = pyautogui.locateOnScreen(BASE_IMAGE_PATH + "icone_bois.png", 
-                                        confidence=0.8,
-                                        # grayscale=True,
-                                        # # region=(10,10,10,10),
-                                        )
-    if position:
-        pyautogui.click(pyautogui.center(position))
-        interruptible_sleep(3)
-    interruptible_sleep(1)
-
-    
-def peche():
-    region_bouton = (838, 873, 1080, 918)
-
-    interruptible_sleep(0.5)
-
-    try:
-        pos_pecher = pyautogui.locateOnScreen(
-            BASE_IMAGE_PATH + "bouton_pecher.png",
-            confidence=0.8,
-            grayscale=True,
-            region=region_bouton,
-        )
-    except pyautogui.ImageNotFoundException:
-        pos_pecher = None
-
-    if pos_pecher:
-        keyboard.press_and_release("e")
-        print("Pecher")
-        try:
-            pos_ferrer = pyautogui.locateOnScreen(
-                BASE_IMAGE_PATH + "bouton_ferrer.png",
-                confidence=0.5,
-                grayscale=True,
-                region=region_bouton,
-            )
-        except pyautogui.ImageNotFoundException:
-            pos_ferrer = None
-        while not pos_ferrer:
-            continue
-
-        keyboard.press_and_release("e")
-        print("Ferrer")
-        interruptible_sleep(1)
-
 def go_to_fleur() -> bool:
+    """
+    Find and click on the flower image on the screen. 
+    Returns True if found and clicked, False otherwise.
+    """
     try:
         pos_fleur = pyautogui.locateOnScreen(
             BASE_IMAGE_PATH + "fleur_verte_peche.png",
@@ -69,9 +27,13 @@ def go_to_fleur() -> bool:
         interruptible_sleep(1)
         return False
 
-def find_image(image_name: str, confidence: float=0.8):
+def find_image(image_name: str, confidence: float=0.8, region: tuple[int, int, int, int]|None=None):
+    """Find image on screen and return position or None"""
     try:
-        return pyautogui.locateOnScreen(BASE_IMAGE_PATH + image_name, confidence=confidence, grayscale=True)
+        return pyautogui.locateOnScreen(BASE_IMAGE_PATH + image_name, 
+                                        confidence=confidence, 
+                                        grayscale=True, 
+                                        region=region)
     except pyautogui.ImageNotFoundException:
         return None
 
