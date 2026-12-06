@@ -34,58 +34,72 @@ def main_for_peche_amakna():
     """
     Se rendre en 9,18 et aller dans le renfoncement de l'étang
     """
-    
+    TENTA_PECHE = 2
     fight()
     go_to_fleur()
 
-    interruptible_sleep(1)
-    move(key="z", duration=0.3, sleep_before=1, sleep_after=0)
+    # COIN PECHE 1 (haut)
+    move(key="z", duration=0.3, sleep_before=2, sleep_after=0)
     fight()
 
     
     list_is_fish = [peche_ocr()]
-    while any(list_is_fish[-3:]):
+    while any(list_is_fish[-TENTA_PECHE:]):
         list_is_fish.append(peche_ocr())
         fight_attirance()
 
     fight()
     go_to_fleur()
 
+    # COIN PECHE 2 (bas)
     move(key="s", duration=2, sleep_before=1, sleep_after=0)
     fight()
 
     list_is_fish = [peche_ocr()]
-    while any(list_is_fish[-3:]):
+    while any(list_is_fish[-TENTA_PECHE:]):
         list_is_fish.append(peche_ocr())
         fight_attirance()
     
-        
     go_to_fleur()
+
+    # COIN PECHE 3 (droite)
     move(key="d", duration=1.5, sleep_before=1, sleep_after=0)
     fight()
 
     list_is_fish = [peche_ocr()]
-    while any(list_is_fish[-3:]):
+    while any(list_is_fish[-TENTA_PECHE:]):
         list_is_fish.append(peche_ocr())
         fight_attirance()
 
-
     go_to_fleur()
-    interruptible_sleep(1)
-    move(key="s", duration=2, sleep_before=1, sleep_after=0)
+
+    # COIN PECHE 4 (bas droite)
+    move(key="s", duration=2, sleep_before=2, sleep_after=0)
     move(key="d", duration=1.6, sleep_before=0.5, sleep_after=0)
     fight()
 
     list_is_fish = [peche_ocr()]
-    while any(list_is_fish[-3:]):
+    while any(list_is_fish[-TENTA_PECHE:]):
         list_is_fish.append(peche_ocr())
         fight_attirance()
 
+
+    # COIN PECHE 5 (bas bas droite)
+    move(key="s", duration=1.2, sleep_before=2, sleep_after=0)
+    move(key="d", duration=1, sleep_before=0.5, sleep_after=0)
     fight()
-    move(key="q", duration=3, sleep_before=1, sleep_after=0)
-    defend_wait(30)
 
+    list_is_fish = [peche_ocr()]
+    while any(list_is_fish[-TENTA_PECHE:]):
+        list_is_fish.append(peche_ocr())
+        fight_attirance()
 
+    
+    move(key="q", duration=1, sleep_before=2, sleep_after=0)
+    move(key="z", duration=1.2, sleep_before=0.5, sleep_after=0)
+    fight()
+    move(key="q", duration=3, sleep_before=1, sleep_after=1)
+    # defend_wait(30)
 
 
 def main_for_dj_dc():
@@ -96,6 +110,7 @@ def main_for_dj_dc():
     pos_entrer = find_image(image_name="bouton_entrer_dc.png", confidence=0.8, region=(1191, 714, 294, 144))
     if pos_entrer:
         pyautogui.click(pyautogui.center(pos_entrer))
+        logger.info("Click bouton entrer")
 
 
     # SALLE 1
@@ -110,6 +125,7 @@ def main_for_dj_dc():
             move(key="z", duration=0.1, sleep_before=0, sleep_after=0.1)
     interruptible_sleep(1)
     pyautogui.click(pyautogui.center(pos_sortie_salle))
+    logger.info("Click sortie Salle 1")
 
 
     # SALLE 2
@@ -121,27 +137,37 @@ def main_for_dj_dc():
         pos_sortie_salle = find_image(image_name="sortie_salle_2_dc.png", confidence=0.95)
         if not pos_sortie_salle:
             fight_intensive()
-            move(key="z", duration=0.2, sleep_before=0, sleep_after=0)
-            move(key="d", duration=0.2, sleep_before=0, sleep_after=0.1)
+            move(key="z", duration=0.2, sleep_before=0, sleep_after=0.1)
 
     interruptible_sleep(1)
     pyautogui.click(pyautogui.center(pos_sortie_salle))
+    logger.info("Click sortie Salle 2")
 
     # SALLE 3
     logger.info("SALLE 3")
     move(key="d", duration=3.5, sleep_before=3, sleep_after=0.2)
 
-    fight_duration = 16
+    fight_duration = 20
     end_time = perf_counter() + fight_duration
     while perf_counter() < end_time and not STOP_EVENT.is_set():
         fight_intensive()
 
-    pos_sortie_salle = find_image(image_name="sortie_salle_3_dc.png", confidence=0.9)
+
+    pos_sortie_salle = None
+    limit = 0
+    while not pos_sortie_salle and limit < 5:
+        move(key="z", duration=0.2, sleep_before=0.5, sleep_after=0.5)
+        pos_sortie_salle = find_image(image_name="sortie_salle_3_dc.png", confidence=0.85, grayscale=True)
+        limit += 1
+        
+
+    logger.info(f"POS click Salle 3 : {pos_sortie_salle}")
     pyautogui.click(pyautogui.center(pos_sortie_salle))
 
     # SALLE 4
     logger.info("SALLE 4")
-    move(key="d", duration=4, sleep_before=3, sleep_after=0.2)
+    move(key="s", duration=0.2, sleep_before=3, sleep_after=0.1)
+    move(key="d", duration=4, sleep_before=0, sleep_after=0.2)
 
     pos_sortie_salle = None
     while not pos_sortie_salle and not STOP_EVENT.is_set():
@@ -151,6 +177,7 @@ def main_for_dj_dc():
 
     interruptible_sleep(1)
     pyautogui.click(pyautogui.center(pos_sortie_salle))
+    logger.info("Click sortie Salle 4")
 
     
     # SALLE 5 (BOSS)
@@ -167,6 +194,7 @@ def main_for_dj_dc():
     pyautogui.click(pyautogui.center(pos_sortie_salle))
     interruptible_sleep(2)
     pyautogui.click(x=956, y=692) # Bouton "Récupérer butin"
+    logger.info("Click Récup butin")
 
     move(key="q", duration=1, sleep_before=3, sleep_after=0)
     move(key="d", duration=1.5, sleep_before=0.2, sleep_after=0)
@@ -184,8 +212,8 @@ def main():
 
     # main_for_bois_cereales()
     # main_for_peche_astrub()
-    # main_for_peche_amakna()
-    main_for_dj_dc()
+    main_for_peche_amakna()
+    # main_for_dj_dc()
     
 
 main()

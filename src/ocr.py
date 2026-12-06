@@ -6,8 +6,8 @@ from paddleocr import PaddleOCR
 from src.system import interruptible_sleep
 
 SCREENSHOTS_FOLDER_PATH = "src/data/screenshots/"
-SCREENSHOT_REGION = {"left": 885, "top": 873, "width": 90, "height": 26} # INFO: Work button base
-# SCREENSHOT_REGION = {"left": 885, "top": 822, "width": 90, "height": 26} # INFO: Work button with effects
+SCREENSHOT_REGION = {"left": 886, "top": 840, "width": 120, "height": 25} # INFO: Work button base
+# SCREENSHOT_REGION = {"left": 886, "top": 789, "width": 120, "height": 25} # INFO: Work button with effects
 POLL_INTERVAL_SECONDS = 0.2
 
 OCR = PaddleOCR(

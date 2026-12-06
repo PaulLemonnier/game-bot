@@ -25,19 +25,19 @@ def fight_attirance() -> None:
 
 def fight_intensive() -> None:
     interruptible_sleep(0.2)
-    pyautogui.click(x=787, y=962) # pied du sacrieur
+    pyautogui.click(x=701, y=968) # pied du sacrieur
     interruptible_sleep(0.5)
-    pyautogui.click(x=1125, y=962) # cac
+    pyautogui.click(x=1215, y=968) # cac
     interruptible_sleep(0.2)
     keyboard.press_and_release("é") # épée volante
     interruptible_sleep(0.2)
-    pyautogui.click(x=787, y=962) # pied du sacrieur
+    pyautogui.click(x=701, y=968) # pied du sacrieur
     interruptible_sleep(0.5)
     keyboard.press_and_release("&") # attirance
     interruptible_sleep(0.2)
-    pyautogui.click(x=990, y=962) # afflux
+    pyautogui.click(x=1082, y=968) # afflux
     # interruptible_sleep(0.4)
-    # pyautogui.click(x=1060, y=962) # punition
+    # pyautogui.click(x=1148, y=962) # punition
     
 
 def defend_wait(time: int) -> None:
@@ -64,7 +64,7 @@ def peche_ocr():
     print(texts)
 
     # INFO: Possibility to fish
-    if search_word_in_list(search_words=["pecher", "p&cher","echer","cher"], words_list=texts):
+    if search_word_in_list(search_words=["pecher", "p&cher","echer","cher","chel"], words_list=texts):
         keyboard.press_and_release('e')
 
         # INFO: 5 secondes to check 'ferrage'

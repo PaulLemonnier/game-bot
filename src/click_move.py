@@ -27,12 +27,12 @@ def go_to_fleur() -> bool:
         interruptible_sleep(1)
         return False
 
-def find_image(image_name: str, confidence: float=0.8, region: tuple[int, int, int, int]|None=None):
+def find_image(image_name: str, confidence: float=0.8, grayscale: bool=True, region: tuple[int, int, int, int]|None=None):
     """Find image on screen and return position or None"""
     try:
         return pyautogui.locateOnScreen(BASE_IMAGE_PATH + image_name, 
                                         confidence=confidence, 
-                                        grayscale=True, 
+                                        grayscale=grayscale, 
                                         region=region)
     except pyautogui.ImageNotFoundException:
         return None
