@@ -3,7 +3,7 @@ from time import perf_counter
 import keyboard
 
 from system import interruptible_sleep
-from service.ocr import take_screen_zone, predict_text
+from services.ocr import take_screen_zone, predict_text
 from helpers import search_word_in_list
 
 

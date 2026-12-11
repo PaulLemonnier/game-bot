@@ -11,7 +11,7 @@ from helpers import load_json
 from actions import collect, fight_stationary, fight_attirance, defend_wait, move, fight_intensive
 from vision import peche
 from pos_and_click import go_to_fleur, find_image
-from service.logger import logger
+from services.logger import logger
 
 
 BASE_IMAGE_PATH = "src/data/screenshots/"
