@@ -8,13 +8,13 @@ from system import launch_loop, interruptible_sleep, STOP_EVENT
 from listener import get_zqsde_move
 from execution import execute_move, execute_inverse_move
 from helpers import load_json
-from actions import collect, fight_stationary, fight_attirance, defend_wait, move, fight_intensive
+from actions import fight_stationary, fight_attirance, move, fight_intensive, combot_fight, SKILLS
 from vision import peche, detect_salle
 from pos_and_click import go_to_fleur, find_image
 from services.logger import logger
 
-
 BASE_IMAGE_PATH = "src/data/screenshots/"
+
 
 def main_for_bois_cereales():
     """
@@ -104,6 +104,7 @@ def main_for_peche_amakna():
 
 
 def main_for_dj_dc():
+    global SKILLS
 
     # ENTREE
     interruptible_sleep(1)
@@ -122,7 +123,7 @@ def main_for_dj_dc():
     while not pos_sortie_salle and not STOP_EVENT.is_set():
         pos_sortie_salle = find_image(image_name="sortie_salle_1_dc.png", confidence=0.95)
         if not pos_sortie_salle:
-            fight_intensive()
+            SKILLS = combot_fight(skills=SKILLS)
             move(key="z", duration=0.1, sleep_before=0, sleep_after=0.1)
     interruptible_sleep(1)
     pyautogui.click(pyautogui.center(pos_sortie_salle))
@@ -136,7 +137,7 @@ def main_for_dj_dc():
     while not pos_sortie_salle and not STOP_EVENT.is_set():
         pos_sortie_salle = find_image(image_name="sortie_salle_2_dc.png", confidence=0.95)
         if not pos_sortie_salle:
-            fight_intensive()
+            SKILLS = combot_fight(skills=SKILLS)
             move(key="z", duration=0.2, sleep_before=0, sleep_after=0.1)
 
     interruptible_sleep(1)
@@ -149,15 +150,17 @@ def main_for_dj_dc():
 
 
     while not detect_salle(wanted_number="3") and not STOP_EVENT.is_set():
-        fight_intensive()
+        SKILLS = combot_fight(skills=SKILLS)
 
 
     pos_sortie_salle = None
     limit = 0
     while not pos_sortie_salle and limit < 5:
-        move(key="z", duration=0.2, sleep_before=0.5, sleep_after=0.5)
         pos_sortie_salle = find_image(image_name="sortie_salle_3_dc.png", confidence=0.85, grayscale=True)
-        limit += 1
+        if not pos_sortie_salle:
+            move(key="z", duration=0.2, sleep_before=0.5, sleep_after=0.5)
+            logger.info("pos not found")
+            limit += 1
         
     pyautogui.click(pyautogui.center(pos_sortie_salle))
 
@@ -170,7 +173,7 @@ def main_for_dj_dc():
     while not pos_sortie_salle and not STOP_EVENT.is_set():
         pos_sortie_salle = find_image(image_name="sortie_salle_4_dc.png", confidence=0.9)
         if not pos_sortie_salle:
-            fight_intensive()
+            SKILLS = combot_fight(skills=SKILLS)
 
     interruptible_sleep(1)
     pyautogui.click(pyautogui.center(pos_sortie_salle))
@@ -184,7 +187,7 @@ def main_for_dj_dc():
     while not pos_sortie_salle and not STOP_EVENT.is_set():
         pos_sortie_salle = find_image(image_name="coffre_salle_5_dc.png", confidence=0.8)
         if not pos_sortie_salle:
-            fight_intensive()
+            SKILLS = combot_fight(skills=SKILLS)
             move(key="q", duration=0.1, sleep_before=0, sleep_after=0)
 
     interruptible_sleep(1)
