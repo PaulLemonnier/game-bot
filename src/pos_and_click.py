@@ -1,7 +1,7 @@
 import pyautogui
 import keyboard
 
-from src.system import launch_loop, interruptible_sleep
+from system import launch_loop, interruptible_sleep
 
 BASE_IMAGE_PATH = "src/data/screenshots/"
 

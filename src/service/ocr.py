@@ -3,7 +3,7 @@ import mss
 import numpy as np
 from paddleocr import PaddleOCR
 
-from src.system import interruptible_sleep
+from system import interruptible_sleep
 
 SCREENSHOTS_FOLDER_PATH = "src/data/screenshots/"
 # SCREENSHOT_REGION = {"left": 886, "top": 840, "width": 120, "height": 25} # INFO: Work button base

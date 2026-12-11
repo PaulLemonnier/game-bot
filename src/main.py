@@ -4,10 +4,10 @@ import keyboard
 import pyautogui
 from time import perf_counter
 
-from src.system import launch_loop, interruptible_sleep, STOP_EVENT
-from src.listener import get_zqsde_move
-from src.execution import execute_move, execute_inverse_move
-from src.helpers import load_json
+from system import launch_loop, interruptible_sleep, STOP_EVENT
+from listener import get_zqsde_move
+from execution import execute_move, execute_inverse_move
+from helpers import load_json
 from actions import collect, fight_stationary, fight_attirance, defend_wait, move, fight_intensive
 from vision import peche
 from pos_and_click import go_to_fleur, find_image

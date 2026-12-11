@@ -1,7 +1,7 @@
 import keyboard
 import pyautogui
 
-from src.system import interruptible_sleep
+from system import interruptible_sleep
 
 def collect() -> None:
     keyboard.press_and_release('e')

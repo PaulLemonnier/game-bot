@@ -53,3 +53,7 @@ def get_zone() -> dict[str,int]:
     print({"x1": x1, "y1": y1, "width": x2-x1, "height": y2-y1})
     print((x1, y1, x2-x1, y2-y1))
     return {"x1": x1, "y1": y1, "width": x2-x1, "height": y2-y1}
+
+# EXECUTION :
+# get_zone()
+# python -m src.helpers
