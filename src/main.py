@@ -9,7 +9,7 @@ from listener import get_zqsde_move
 from execution import execute_move, execute_inverse_move
 from helpers import load_json
 from actions import collect, fight_stationary, fight_attirance, defend_wait, move, fight_intensive
-from vision import peche
+from vision import peche, detect_salle
 from pos_and_click import go_to_fleur, find_image
 from services.logger import logger
 
@@ -147,9 +147,8 @@ def main_for_dj_dc():
     logger.info("SALLE 3")
     move(key="d", duration=3.5, sleep_before=3, sleep_after=0.2)
 
-    fight_duration = 20
-    end_time = perf_counter() + fight_duration
-    while perf_counter() < end_time and not STOP_EVENT.is_set():
+
+    while not detect_salle(wanted_number="3") and not STOP_EVENT.is_set():
         fight_intensive()
 
 
@@ -210,6 +209,7 @@ def main():
     # main_for_peche_astrub()
     # main_for_peche_amakna()
     main_for_dj_dc()
+    
     
 
 main()

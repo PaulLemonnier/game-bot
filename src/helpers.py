@@ -50,9 +50,9 @@ def get_zone() -> dict[str,int]:
     print("Click on the bottom right corner of the zone to capture.")
     mouse.wait(button="right")
     x2, y2 = mouse.get_position()
-    print({"x1": x1, "y1": y1, "width": x2-x1, "height": y2-y1})
+    print({"left": x1, "top": y1, "width": x2-x1, "height": y2-y1})
     print((x1, y1, x2-x1, y2-y1))
-    return {"x1": x1, "y1": y1, "width": x2-x1, "height": y2-y1}
+    return {"left": x1, "top": y1, "width": x2-x1, "height": y2-y1}
 
 # EXECUTION :
 # get_zone()

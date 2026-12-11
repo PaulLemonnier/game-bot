@@ -33,8 +33,8 @@ def take_screen_zone(zone: dict[str, int]=SCREENSHOT_REGION) -> np.ndarray:
     # cv2.imwrite(SCREENSHOTS_PATH, image)
 
     # INFO: To open image
-    cv2.imshow("screenshot", image)
-    cv2.waitKey(0)
+    # cv2.imshow("screenshot", image)
+    # cv2.waitKey(0)
     return image
 
 
@@ -98,5 +98,5 @@ def test_read_image() -> None:
 
 # EXECUTION
 # interruptible_sleep(2)
-# take_screen_zone(zone={'x1': 999, 'y1': 802, 'width': 39, 'height': 92})
+# take_screen_zone(zone={'left': 999, 'top': 802, 'width': 39, 'height': 92})
 # python -m src.services.ocr

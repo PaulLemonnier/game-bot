@@ -13,7 +13,6 @@ def peche():
     interruptible_sleep(1)
     img = take_screen_zone()
     texts: list[str] = predict_text(img)
-    print(texts)
 
     # INFO: Possibility to fish
     if search_word_in_list(search_words=["pecher", "p&cher","echer","cher","chel"], words_list=texts):
@@ -34,11 +33,24 @@ def peche():
             texts: list[str] = predict_text(img)
             if search_word_in_list(search_words=["fer", "rer", "err"], words_list=texts):
                 keyboard.press_and_release('e')
-                # break
                 return True
             interruptible_sleep(0.2)
 
     else: 
         # INFO: No fish found
-        # interruptible_sleep(10)
+        return False
+
+def detect_salle(wanted_number: str):
+    """Detect salle number with OCR method"""
+    zone_num_salle = {'left': 999, 'top': 802, 'width': 39, 'height': 92}
+
+    interruptible_sleep(1)
+    img = take_screen_zone(zone=zone_num_salle)
+    texts: list[str] = predict_text(img)
+
+    # INFO: Search for the wanted number in the list of texts
+    if search_word_in_list(search_words=[wanted_number], words_list=texts):
+        return True
+    else:
+        # INFO: Not salle wanted_number
         return False
