@@ -123,7 +123,7 @@ def main_for_dj_dc():
     while not pos_sortie_salle and not STOP_EVENT.is_set():
         pos_sortie_salle = find_image(image_name="sortie_salle_1_dc.png", confidence=0.95)
         if not pos_sortie_salle:
-            SKILLS = combot_fight(skills=SKILLS)
+            fight_intensive()
             move(key="z", duration=0.1, sleep_before=0, sleep_after=0.1)
     interruptible_sleep(1)
     pyautogui.click(pyautogui.center(pos_sortie_salle))
@@ -137,7 +137,7 @@ def main_for_dj_dc():
     while not pos_sortie_salle and not STOP_EVENT.is_set():
         pos_sortie_salle = find_image(image_name="sortie_salle_2_dc.png", confidence=0.95)
         if not pos_sortie_salle:
-            SKILLS = combot_fight(skills=SKILLS)
+            fight_intensive()
             move(key="z", duration=0.2, sleep_before=0, sleep_after=0.1)
 
     interruptible_sleep(1)
@@ -150,7 +150,7 @@ def main_for_dj_dc():
 
 
     while not detect_salle(wanted_number="3") and not STOP_EVENT.is_set():
-        SKILLS = combot_fight(skills=SKILLS)
+        fight_intensive()
 
 
     pos_sortie_salle = None
@@ -173,7 +173,7 @@ def main_for_dj_dc():
     while not pos_sortie_salle and not STOP_EVENT.is_set():
         pos_sortie_salle = find_image(image_name="sortie_salle_4_dc.png", confidence=0.9)
         if not pos_sortie_salle:
-            SKILLS = combot_fight(skills=SKILLS)
+            fight_intensive()
 
     interruptible_sleep(1)
     pyautogui.click(pyautogui.center(pos_sortie_salle))
@@ -187,7 +187,7 @@ def main_for_dj_dc():
     while not pos_sortie_salle and not STOP_EVENT.is_set():
         pos_sortie_salle = find_image(image_name="coffre_salle_5_dc.png", confidence=0.8)
         if not pos_sortie_salle:
-            SKILLS = combot_fight(skills=SKILLS)
+            fight_intensive()
             move(key="q", duration=0.1, sleep_before=0, sleep_after=0)
 
     interruptible_sleep(1)
