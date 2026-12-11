@@ -8,9 +8,10 @@ from src.system import launch_loop, interruptible_sleep, STOP_EVENT
 from src.listener import get_zqsde_move
 from src.execution import execute_move, execute_inverse_move
 from src.helpers import load_json
-from src.actions import collect, fight, peche_ocr, fight_attirance, defend_wait, move, fight_intensive
-from src.click_move import go_to_fleur, find_image
-from src.logger import logger
+from actions import collect, fight_stationary, fight_attirance, defend_wait, move, fight_intensive
+from vision import peche
+from pos_and_click import go_to_fleur, find_image
+from service.logger import logger
 
 
 BASE_IMAGE_PATH = "src/data/screenshots/"
@@ -35,40 +36,40 @@ def main_for_peche_amakna():
     Se rendre en 9,18 et aller dans le renfoncement de l'étang
     """
     TENTA_PECHE = 2
-    fight()
+    fight_stationary()
     go_to_fleur()
 
     # COIN PECHE 1 (haut)
     move(key="z", duration=0.3, sleep_before=2, sleep_after=0)
-    fight()
+    fight_stationary()
 
     
-    list_is_fish = [peche_ocr()]
+    list_is_fish = [peche()]
     while any(list_is_fish[-TENTA_PECHE:]):
-        list_is_fish.append(peche_ocr())
+        list_is_fish.append(peche())
         fight_attirance()
 
-    fight()
+    fight_stationary()
     go_to_fleur()
 
     # COIN PECHE 2 (bas)
     move(key="s", duration=2, sleep_before=1, sleep_after=0)
-    fight()
+    fight_stationary()
 
-    list_is_fish = [peche_ocr()]
+    list_is_fish = [peche()]
     while any(list_is_fish[-TENTA_PECHE:]):
-        list_is_fish.append(peche_ocr())
+        list_is_fish.append(peche)
         fight_attirance()
     
     go_to_fleur()
 
     # COIN PECHE 3 (droite)
     move(key="d", duration=1.5, sleep_before=1, sleep_after=0)
-    fight()
+    fight_stationary()
 
-    list_is_fish = [peche_ocr()]
+    list_is_fish = [peche()]
     while any(list_is_fish[-TENTA_PECHE:]):
-        list_is_fish.append(peche_ocr())
+        list_is_fish.append(peche)
         fight_attirance()
 
     go_to_fleur()
@@ -76,28 +77,28 @@ def main_for_peche_amakna():
     # COIN PECHE 4 (bas droite)
     move(key="s", duration=2, sleep_before=2, sleep_after=0)
     move(key="d", duration=1.6, sleep_before=0.5, sleep_after=0)
-    fight()
+    fight_stationary()
 
-    list_is_fish = [peche_ocr()]
+    list_is_fish = [peche()]
     while any(list_is_fish[-TENTA_PECHE:]):
-        list_is_fish.append(peche_ocr())
+        list_is_fish.append(peche())
         fight_attirance()
 
 
     # COIN PECHE 5 (bas bas droite)
     move(key="s", duration=1.2, sleep_before=2, sleep_after=0)
     move(key="d", duration=1, sleep_before=0.5, sleep_after=0)
-    fight()
+    fight_stationary()
 
-    list_is_fish = [peche_ocr()]
+    list_is_fish = [peche()]
     while any(list_is_fish[-TENTA_PECHE:]):
-        list_is_fish.append(peche_ocr())
+        list_is_fish.append(peche())
         fight_attirance()
 
     
     move(key="q", duration=1, sleep_before=2, sleep_after=0)
     move(key="z", duration=1.2, sleep_before=0.5, sleep_after=0)
-    fight()
+    fight_stationary()
     move(key="q", duration=3, sleep_before=1, sleep_after=1)
     # defend_wait(30)
 

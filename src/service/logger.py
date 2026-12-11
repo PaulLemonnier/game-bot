@@ -2,7 +2,7 @@ from pathlib import Path
 from datetime import datetime
 import logging
 
-PROJECT_ROOT = Path(__file__).parent.parent
+PROJECT_ROOT = Path(__file__).parent.parent.parent
 LOG_DIR = PROJECT_ROOT / "logs"
 
 timestamp = datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
