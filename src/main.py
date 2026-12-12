@@ -31,6 +31,18 @@ def main_for_bois_cereales():
     move_cereales = load_json("zqsde_move_cereales2.json")
     execute_move(move=move_cereales)
 
+def main_for_cereales():
+    """
+    Se rendre champs des ingalsses au zaap
+    """
+    move_c2 = load_json("zqsde_move_cereales_2.json")
+    execute_move(move=move_c2)
+    interruptible_sleep(7)
+    
+    move_c1 = load_json("zqsde_move_cereales_1.json")
+    execute_move(move=move_c1)
+    interruptible_sleep(7)
+
 
 def main_for_peche_amakna():
     """
@@ -208,9 +220,9 @@ def main():
 
 
     # main_for_bois_cereales()
-    # main_for_peche_astrub()
+    main_for_cereales()
     # main_for_peche_amakna()
-    main_for_dj_dc()
+    # main_for_dj_dc()
     
     
 
