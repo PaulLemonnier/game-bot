@@ -54,3 +54,18 @@ def detect_salle(wanted_number: str):
     else:
         # INFO: Not salle wanted_number
         return False
+
+def detect_chat_message(words_to_search:list[str]):
+    """Detect salle number with OCR method"""
+    zone_chat = {'left': 18, 'top': 774, 'width': 525, 'height': 251}
+
+    interruptible_sleep(1)
+    img = take_screen_zone(zone=zone_chat)
+    texts: list[str] = predict_text(img)
+    print(texts)
+
+    # INFO: Search for the wanted number in the list of texts
+    if search_word_in_list(search_words=words_to_search, words_list=texts):
+        return True
+    else:
+        return False

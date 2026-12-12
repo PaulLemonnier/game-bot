@@ -3,13 +3,14 @@
 import keyboard
 import pyautogui
 from time import perf_counter
+import winsound
 
 from system import launch_loop, interruptible_sleep, STOP_EVENT
 from listener import get_zqsde_move
 from execution import execute_move, execute_inverse_move
 from helpers import load_json
 from actions import fight_stationary, fight_attirance, move, fight_intensive, combot_fight, SKILLS
-from vision import peche, detect_salle
+from vision import peche, detect_salle, detect_chat_message
 from pos_and_click import go_to_fleur, find_image
 from services.logger import logger
 
@@ -43,7 +44,6 @@ def main_for_peche_amakna():
     move(key="z", duration=0.3, sleep_before=2, sleep_after=0)
     fight_stationary()
 
-    
     list_is_fish = [peche()]
     while any(list_is_fish[-TENTA_PECHE:]):
         list_is_fish.append(peche())
@@ -58,7 +58,7 @@ def main_for_peche_amakna():
 
     list_is_fish = [peche()]
     while any(list_is_fish[-TENTA_PECHE:]):
-        list_is_fish.append(peche)
+        list_is_fish.append(peche())
         fight_attirance()
     
     go_to_fleur()
@@ -69,7 +69,7 @@ def main_for_peche_amakna():
 
     list_is_fish = [peche()]
     while any(list_is_fish[-TENTA_PECHE:]):
-        list_is_fish.append(peche)
+        list_is_fish.append(peche())
         fight_attirance()
 
     go_to_fleur()
@@ -104,10 +104,9 @@ def main_for_peche_amakna():
 
 
 def main_for_dj_dc():
-    global SKILLS
+    # global SKILLS
 
     # ENTREE
-    interruptible_sleep(1)
 
     # pos_entrer = find_image(image_name="bouton_entrer_dc.png", confidence=0.8, region=(1191, 714, 294, 144))
     # if pos_entrer:
@@ -196,16 +195,16 @@ def main_for_dj_dc():
     # pyautogui.click(x=956, y=692) # Bouton "Récupérer butin"
     # logger.info("Click Récup butin")
     pyautogui.click(x=1200, y=700) # Bouton "Refaire seul"
-    
 
-
-# MOVE = load_json("zqsde_move_bois2.json")
+    # INFO: Make sound if message is detect in chat
+    if detect_chat_message(words_to_search=["tekill","bot", "ban", "clicker", "triche", "cheat"]):
+        winsound.Beep(1500, 300)
+        winsound.Beep(1500, 300)
 
 
 @launch_loop
 def main():
-    # LISTENER PART
-    # get_zqsde_move(name="peche_top")
+
 
 
     # main_for_bois_cereales()
@@ -218,5 +217,4 @@ def main():
 main()
 # SCRIPT EXECUTION
 # COMMAND: python -m src.main
-
 

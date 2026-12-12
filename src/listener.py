@@ -99,4 +99,7 @@ def get_mouse_position():
         
         x, y = pyautogui.position()
         print(f"Position souris : X={x}, Y={y}", end="\r")
-        
+
+# EXECUTION
+# get_zqsde_move(name="cereale_1")
+# python -m src.listener
