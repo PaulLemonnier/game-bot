@@ -56,7 +56,7 @@ def detect_salle(wanted_number: str):
         return False
 
 def detect_chat_message(words_to_search:list[str]):
-    """Detect salle number with OCR method"""
+    """Detects salle number with OCR method"""
     zone_chat = {'left': 18, 'top': 774, 'width': 525, 'height': 251}
 
     interruptible_sleep(1)
@@ -66,6 +66,20 @@ def detect_chat_message(words_to_search:list[str]):
 
     # INFO: Search for the wanted number in the list of texts
     if search_word_in_list(search_words=words_to_search, words_list=texts):
+        return True
+    else:
+        return False
+
+
+def detect_fight():
+    """Detects whether a fight is in progress"""
+    zone_fight = {'left': 787, 'top': 330, 'width': 345, 'height': 319}
+    img = take_screen_zone(zone=zone_fight)
+    texts: list[str] = predict_text(img)
+    print(texts)
+
+    # INFO: Search for the wanted number in the list of texts
+    if search_word_in_list(search_words=["!", "+", "-", "0", "1", "2", "3", "4", "5", "6", "7", "8", "9","ralentissement"], words_list=texts):
         return True
     else:
         return False

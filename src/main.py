@@ -4,13 +4,14 @@ import keyboard
 import pyautogui
 from time import perf_counter
 import winsound
+import random
 
 from system import launch_loop, interruptible_sleep, STOP_EVENT
 from listener import get_zqsde_move
 from execution import execute_move, execute_inverse_move
 from helpers import load_json
-from actions import fight_stationary, fight_attirance, move, fight_intensive, combot_fight, SKILLS
-from vision import peche, detect_salle, detect_chat_message
+from actions import fight_stationary, fight_attirance, move, fight_intensive, advanced_fight, SKILLS
+from vision import peche, detect_salle, detect_chat_message, detect_fight
 from pos_and_click import go_to_fleur, find_image
 from services.logger import logger
 
@@ -35,12 +36,16 @@ def main_for_cereales():
     """
     Se rendre champs des ingalsses au zaap
     """
-    move_c2 = load_json("zqsde_move_cereales_2.json")
-    execute_move(move=move_c2)
-    interruptible_sleep(7)
-    
     move_c1 = load_json("zqsde_move_cereales_1.json")
-    execute_move(move=move_c1)
+    execute_move(move=move_c1) # Long move
+    interruptible_sleep(7)
+
+    move_c2 = load_json("zqsde_move_cereales_2.json")
+    execute_move(move=move_c2) # Short move
+    interruptible_sleep(7)
+
+    move_c3 = load_json("zqsde_move_cereales_3.json")
+    execute_move(move=move_c3) # Chanvre
     interruptible_sleep(7)
 
 
@@ -109,7 +114,7 @@ def main_for_peche_amakna():
 
     
     move(key="q", duration=1, sleep_before=2, sleep_after=0)
-    move(key="z", duration=1.2, sleep_before=0.5, sleep_after=0)
+    move(key="z", duration=1.5, sleep_before=0.5, sleep_after=0)
     fight_stationary()
     move(key="q", duration=3, sleep_before=1, sleep_after=1)
     # defend_wait(30)
@@ -214,15 +219,45 @@ def main_for_dj_dc():
         winsound.Beep(1500, 300)
 
 
+def main_for_faille():
+    pos_click_right = (1600, 500, 3)
+    pos_click_left = (300, 500, 3)
+    pos_click_top = (950, 150, 2)
+    pos_click_bot = (950, 800, 2)
+    
+    tracer_bot = [pos_click_right] * 3 + [pos_click_bot] * 2 + [pos_click_left] * 6 + [pos_click_bot] * 2
+    tracer_top = [pos_click_right] * 3 + [pos_click_top] * 2 + [pos_click_left] * 6 + [pos_click_top] * 2
+    random_trace = [tracer_bot, tracer_top]
+    trace = random.choice(random_trace)
+
+    for click in trace:
+        pyautogui.click(x=click[0], y=click[1])
+        interruptible_sleep(click[2])
+
+        pyautogui.click(x=701, y=968) # Pied du sacrieur
+        interruptible_sleep(1)
+        keyboard.press_and_release("&") # Attirance
+
+        pos_coffre_faille = None
+        while detect_fight() and not STOP_EVENT.is_set() and not pos_coffre_faille:
+            pos_coffre_faille = find_image(image_name="coffre_faille.png", confidence=0.9, region=(687, 382, 49, 36))
+            if not pos_coffre_faille:
+                fight_intensive()
+
+        if pos_coffre_faille:
+            pyautogui.click(x=1125, y=644) # Nouvelle faille
+            interruptible_sleep(2)
+
 @launch_loop
 def main():
 
 
 
     # main_for_bois_cereales()
-    main_for_cereales()
+    # main_for_cereales()
     # main_for_peche_amakna()
-    # main_for_dj_dc()
+    main_for_dj_dc()
+    # main_for_faille()
     
     
 
