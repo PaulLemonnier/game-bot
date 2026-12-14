@@ -122,6 +122,7 @@ def main_for_peche_amakna():
 
 def main_for_dj_dc():
     # global SKILLS
+    ZONE_SORTIE_SALLE = (900, 108, 1012, 852)
 
     # ENTREE
 
@@ -137,7 +138,7 @@ def main_for_dj_dc():
 
     pos_sortie_salle = None
     while not pos_sortie_salle and not STOP_EVENT.is_set():
-        pos_sortie_salle = find_image(image_name="sortie_salle_1_dc.png", confidence=0.95)
+        pos_sortie_salle = find_image(image_name="sortie_salle_1_dc.png", confidence=0.95, region=ZONE_SORTIE_SALLE)
         if not pos_sortie_salle:
             fight_intensive()
             move(key="z", duration=0.1, sleep_before=0, sleep_after=0.1)
@@ -151,7 +152,7 @@ def main_for_dj_dc():
     
     pos_sortie_salle = None
     while not pos_sortie_salle and not STOP_EVENT.is_set():
-        pos_sortie_salle = find_image(image_name="sortie_salle_2_dc.png", confidence=0.95)
+        pos_sortie_salle = find_image(image_name="sortie_salle_2_dc.png", confidence=0.95, region=ZONE_SORTIE_SALLE)
         if not pos_sortie_salle:
             fight_intensive()
             move(key="z", duration=0.2, sleep_before=0, sleep_after=0.1)
@@ -172,7 +173,7 @@ def main_for_dj_dc():
     pos_sortie_salle = None
     limit = 0
     while not pos_sortie_salle and limit < 5:
-        pos_sortie_salle = find_image(image_name="sortie_salle_3_dc.png", confidence=0.85, grayscale=True)
+        pos_sortie_salle = find_image(image_name="sortie_salle_3_dc.png", confidence=0.85, grayscale=True, region=ZONE_SORTIE_SALLE)
         if not pos_sortie_salle:
             move(key="z", duration=0.2, sleep_before=0.5, sleep_after=0.5)
             logger.info("pos not found")
@@ -187,7 +188,7 @@ def main_for_dj_dc():
 
     pos_sortie_salle = None
     while not pos_sortie_salle and not STOP_EVENT.is_set():
-        pos_sortie_salle = find_image(image_name="sortie_salle_4_dc.png", confidence=0.9)
+        pos_sortie_salle = find_image(image_name="sortie_salle_4_dc.png", confidence=0.9, region=ZONE_SORTIE_SALLE)
         if not pos_sortie_salle:
             fight_intensive()
 
