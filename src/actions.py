@@ -115,7 +115,7 @@ def spiral_move(max_steps: int=12) -> list[tuple[int]]:
     # INFO: check for apply outward spiral
     if step < max_steps:
         direction = directions[step % 4] # chooses the direction one after another (0, 1, ..., 3, 0, 1, ...)
-        distance = (step // 2 + 1) * 2 # increments the distance every 2 steps (2, 2, 4, 4, ...)
+        distance = (step // 2 + 1) * 1 # increments the distance every 2 steps (1, 1, 2, 2, ...)
         route = [direction] * distance
         spiral_move.history.append(route)
     # INFO: apply inward spiral

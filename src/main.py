@@ -232,18 +232,17 @@ def main_for_faille():
 
         if pos_coffre_faille:
             pyautogui.click(x=1125, y=644) # Nouvelle faille
+            spiral_move.step = 0
+            spiral_move.history.clear()
             interruptible_sleep(2)
 
 @launch_loop
 def main():
-
-
-
     # main_for_bois_cereales()
     # main_for_cereales()
     # main_for_peche_amakna()
-    main_for_dj_dc()
-    # main_for_faille()
+    # main_for_dj_dc()
+    main_for_faille()
     
     
 
