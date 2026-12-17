@@ -65,10 +65,7 @@ def detect_chat_message(words_to_search:list[str]):
     print(texts)
 
     # INFO: Search for the wanted number in the list of texts
-    if search_word_in_list(search_words=words_to_search, words_list=texts):
-        return True
-    else:
-        return False
+    return search_word_in_list(search_words=words_to_search, words_list=texts)
 
 
 def detect_fight():
@@ -79,7 +76,7 @@ def detect_fight():
     print(texts)
 
     # INFO: Search for the wanted number in the list of texts
-    if search_word_in_list(search_words=["!", "+", "-", "0", "1", "2", "3", "4", "5", "6", "7", "8", "9","ralentissement"], words_list=texts):
-        return True
-    else:
-        return False
+    words_to_search = ["!", "+", "-", 
+                       "0", "1", "2", "3", "4", "5", "6", "7", "8", "9",
+                       "ralentissement"]
+    return search_word_in_list(search_words=words_to_search, words_list=texts)

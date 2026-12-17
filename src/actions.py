@@ -96,3 +96,36 @@ def advanced_fight(skills: list[dict[str,any]], lag: float=0.1) -> list[dict[str
         next_skill["exec_end_time"] = next_skill["exec_time"] + next_skill["cooldown"] + next_skill["preparation"]
 
     return skills
+
+def spiral_move(max_steps: int=12) -> list[tuple[int]]:
+    """Generate a spiral route with max_steps steps"""
+    if not hasattr(spiral_move, "step"):
+        spiral_move.step = 0
+        spiral_move.max_steps = max_steps
+        spiral_move.history = []
+
+    # INFO: click directions (right, bot, left, top)
+    directions = [(1600, 500, 3), (950, 800, 2), (300, 500, 3), (950, 150, 2)]
+    opposites = {(1600, 500, 3):(300, 500, 3), (300, 500, 3):(1600, 500, 3),
+                 (950, 800, 2):(950, 150, 2), (950, 150, 2):(950, 800, 2)}
+
+    step = spiral_move.step
+    max_steps = spiral_move.max_steps
+
+    # INFO: check for apply outward spiral
+    if step < max_steps:
+        direction = directions[step % 4] # chooses the direction one after another (0, 1, ..., 3, 0, 1, ...)
+        distance = (step // 2 + 1) * 2 # increments the distance every 2 steps (2, 2, 4, 4, ...)
+        route = [direction] * distance
+        spiral_move.history.append(route)
+    # INFO: apply inward spiral
+    else:
+        route = [opposites[d] for d in reversed(spiral_move.history.pop())] # reverse route and directions
+
+    spiral_move.step += 1
+
+    # INFO: Start again after back to center
+    if spiral_move.step == max_steps * 2:
+        spiral_move.step = 0
+
+    return route

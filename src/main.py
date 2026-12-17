@@ -11,7 +11,7 @@ from system import launch_loop, interruptible_sleep, STOP_EVENT
 from listener import get_zqsde_move
 from execution import execute_move
 from helpers import load_json
-from actions import fight_stationary, move, fight_intensive, advanced_fight, SKILLS, defend_peche
+from actions import fight_stationary, move, fight_intensive, defend_peche, spiral_move, advanced_fight, SKILLS
 from vision import detect_salle, detect_chat_message, detect_fight
 from pos_and_click import go_to_fleur, find_image
 from services.logger import logger
@@ -212,15 +212,8 @@ def main_for_dj_dc():
 
 
 def main_for_faille():
-    pos_click_right = (1600, 500, 3)
-    pos_click_left = (300, 500, 3)
-    pos_click_top = (950, 150, 2)
-    pos_click_bot = (950, 800, 2)
     
-    tracer_bot = [pos_click_right] * 3 + [pos_click_bot] * 2 + [pos_click_left] * 6 + [pos_click_bot] * 2
-    tracer_top = [pos_click_right] * 3 + [pos_click_top] * 2 + [pos_click_left] * 6 + [pos_click_top] * 2
-    random_trace = [tracer_bot, tracer_top]
-    trace = random.choice(random_trace)
+    trace = spiral_move(max_steps=12)
 
     for click in trace:
         pyautogui.click(x=click[0], y=click[1])
