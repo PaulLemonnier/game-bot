@@ -9,10 +9,10 @@ import cv2
 
 from system import launch_loop, interruptible_sleep, STOP_EVENT
 from listener import get_zqsde_move
-from execution import execute_move, execute_inverse_move
+from execution import execute_move
 from helpers import load_json
-from actions import fight_stationary, fight_attirance, move, fight_intensive, advanced_fight, SKILLS, defend_peche
-from vision import peche, detect_salle, detect_chat_message, detect_fight
+from actions import fight_stationary, move, fight_intensive, advanced_fight, SKILLS, defend_peche
+from vision import detect_salle, detect_chat_message, detect_fight
 from pos_and_click import go_to_fleur, find_image
 from services.logger import logger
 
