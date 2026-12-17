@@ -11,7 +11,7 @@ from system import launch_loop, interruptible_sleep, STOP_EVENT
 from listener import get_zqsde_move
 from execution import execute_move, execute_inverse_move
 from helpers import load_json
-from actions import fight_stationary, fight_attirance, move, fight_intensive, advanced_fight, SKILLS
+from actions import fight_stationary, fight_attirance, move, fight_intensive, advanced_fight, SKILLS, defend_peche
 from vision import peche, detect_salle, detect_chat_message, detect_fight
 from pos_and_click import go_to_fleur, find_image
 from services.logger import logger
@@ -62,10 +62,7 @@ def main_for_peche_amakna():
     move(key="z", duration=0.3, sleep_before=2, sleep_after=0)
     fight_stationary()
 
-    list_is_fish = [peche()]
-    while any(list_is_fish[-TENTA_PECHE:]):
-        list_is_fish.append(peche())
-        fight_attirance()
+    defend_peche()
 
     fight_stationary()
     go_to_fleur()
@@ -74,10 +71,7 @@ def main_for_peche_amakna():
     move(key="s", duration=2, sleep_before=1, sleep_after=0)
     fight_stationary()
 
-    list_is_fish = [peche()]
-    while any(list_is_fish[-TENTA_PECHE:]):
-        list_is_fish.append(peche())
-        fight_attirance()
+    defend_peche()
     
     go_to_fleur()
 
@@ -85,10 +79,7 @@ def main_for_peche_amakna():
     move(key="d", duration=1.5, sleep_before=1, sleep_after=0)
     fight_stationary()
 
-    list_is_fish = [peche()]
-    while any(list_is_fish[-TENTA_PECHE:]):
-        list_is_fish.append(peche())
-        fight_attirance()
+    defend_peche()
 
     go_to_fleur()
 
@@ -97,10 +88,7 @@ def main_for_peche_amakna():
     move(key="d", duration=1.6, sleep_before=0.5, sleep_after=0)
     fight_stationary()
 
-    list_is_fish = [peche()]
-    while any(list_is_fish[-TENTA_PECHE:]):
-        list_is_fish.append(peche())
-        fight_attirance()
+    defend_peche()
 
 
     # COIN PECHE 5 (bas bas droite)
@@ -108,17 +96,14 @@ def main_for_peche_amakna():
     move(key="d", duration=1, sleep_before=0.5, sleep_after=0)
     fight_stationary()
 
-    list_is_fish = [peche()]
-    while any(list_is_fish[-TENTA_PECHE:]):
-        list_is_fish.append(peche())
-        fight_attirance()
+    defend_peche()
 
     
     move(key="q", duration=1, sleep_before=2, sleep_after=0)
     move(key="z", duration=1.5, sleep_before=0.5, sleep_after=0)
     fight_stationary()
     move(key="q", duration=3, sleep_before=1, sleep_after=1)
-    # defend_wait(30)
+    defend_peche()
 
 
 def main_for_dj_dc():

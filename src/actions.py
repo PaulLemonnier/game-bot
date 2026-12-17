@@ -2,6 +2,7 @@ import keyboard
 import pyautogui
 from time import perf_counter
 
+from vision import peche
 from system import interruptible_sleep
 
 SKILLS = [{"name":"Pied du sacrieur", "key":(701, 968), "preparation": 0.25, "cooldown": 1, "priority": 1},
@@ -38,9 +39,9 @@ def fight_stationary() -> None:
     interruptible_sleep(2)
 
 def fight_attirance() -> None:
-    interruptible_sleep(1)
+    interruptible_sleep(0.5)
     keyboard.press_and_release("&")
-    interruptible_sleep(1)
+    interruptible_sleep(0.5)
 
 def fight_intensive() -> None:
     interruptible_sleep(0.2)
@@ -58,6 +59,11 @@ def fight_intensive() -> None:
     # interruptible_sleep(0.4)
     # pyautogui.click(x=1148, y=962) # punition
 
+def defend_peche(peche_attempt: int=2) -> None:
+    list_is_fish = [peche()]
+    while any(list_is_fish[-peche_attempt:]):
+        list_is_fish.append(peche())
+        fight_attirance()
 
 def advanced_fight(skills: list[dict[str,any]], lag: float=0.1) -> list[dict[str,any]]:
     """Allows to fight with selected skills and with a perfect timing"""
@@ -89,18 +95,4 @@ def advanced_fight(skills: list[dict[str,any]], lag: float=0.1) -> list[dict[str
         next_skill["exec_time"] = now
         next_skill["exec_end_time"] = next_skill["exec_time"] + next_skill["cooldown"] + next_skill["preparation"]
 
-    return skills
-
-def combot_fight(skills: list[dict[str,any]], lag: float=0.0) -> list[dict[str,any]]:
-    skills = advanced_fight(skills=skills, lag=lag)
-    interruptible_sleep(0.2)
-    skills = advanced_fight(skills=skills, lag=lag)
-    interruptible_sleep(0.2)
-    skills = advanced_fight(skills=skills, lag=lag)
-    interruptible_sleep(0.2)
-    skills = advanced_fight(skills=skills, lag=lag)
-    interruptible_sleep(0.2)
-    skills = advanced_fight(skills=skills, lag=lag)
-    interruptible_sleep(0.2)
-    skills = advanced_fight(skills=skills, lag=lag)
     return skills
