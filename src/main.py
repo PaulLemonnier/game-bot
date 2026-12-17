@@ -5,6 +5,7 @@ import pyautogui
 from time import perf_counter
 import winsound
 import random
+import cv2
 
 from system import launch_loop, interruptible_sleep, STOP_EVENT
 from listener import get_zqsde_move
@@ -126,7 +127,7 @@ def main_for_dj_dc():
 
     # ENTREE
 
-    # pos_entrer = find_image(image_name="bouton_entrer_dc.png", confidence=0.8, region=(1191, 714, 294, 144))
+    # pos_entrer = find_image(image="bouton_entrer_dc.png", confidence=0.8, region=(1191, 714, 294, 144))
     # if pos_entrer:
     #     pyautogui.click(pyautogui.center(pos_entrer))
     #     logger.info("Click bouton entrer")
@@ -137,8 +138,9 @@ def main_for_dj_dc():
     move(key="d", duration=2.5, sleep_before=2, sleep_after=0.2)
 
     pos_sortie_salle = None
+    img_sortie = cv2.imread(BASE_IMAGE_PATH + "sortie_salle_1_dc.png")
     while not pos_sortie_salle and not STOP_EVENT.is_set():
-        pos_sortie_salle = find_image(image_name="sortie_salle_1_dc.png", confidence=0.95, region=ZONE_SORTIE_SALLE)
+        pos_sortie_salle = find_image(image=img_sortie, confidence=0.95, region=ZONE_SORTIE_SALLE)
         if not pos_sortie_salle:
             fight_intensive()
             move(key="z", duration=0.1, sleep_before=0, sleep_after=0.1)
@@ -151,8 +153,9 @@ def main_for_dj_dc():
     move(key="d", duration=2.5, sleep_before=3, sleep_after=0.2)
     
     pos_sortie_salle = None
+    img_sortie = cv2.imread(BASE_IMAGE_PATH + "sortie_salle_2_dc.png")
     while not pos_sortie_salle and not STOP_EVENT.is_set():
-        pos_sortie_salle = find_image(image_name="sortie_salle_2_dc.png", confidence=0.95, region=ZONE_SORTIE_SALLE)
+        pos_sortie_salle = find_image(image=img_sortie, confidence=0.95, region=ZONE_SORTIE_SALLE)
         if not pos_sortie_salle:
             fight_intensive()
             move(key="z", duration=0.2, sleep_before=0, sleep_after=0.1)
@@ -171,9 +174,10 @@ def main_for_dj_dc():
 
 
     pos_sortie_salle = None
+    img_sortie = cv2.imread(BASE_IMAGE_PATH + "sortie_salle_3_dc.png")
     limit = 0
     while not pos_sortie_salle and limit < 5:
-        pos_sortie_salle = find_image(image_name="sortie_salle_3_dc.png", confidence=0.85, grayscale=True, region=ZONE_SORTIE_SALLE)
+        pos_sortie_salle = find_image(image=img_sortie, confidence=0.85, grayscale=True, region=ZONE_SORTIE_SALLE)
         if not pos_sortie_salle:
             move(key="z", duration=0.2, sleep_before=0.5, sleep_after=0.5)
             logger.info("pos not found")
@@ -187,8 +191,9 @@ def main_for_dj_dc():
     move(key="d", duration=4, sleep_before=0, sleep_after=0.2)
 
     pos_sortie_salle = None
+    img_sortie = cv2.imread(BASE_IMAGE_PATH + "sortie_salle_4_dc.png")
     while not pos_sortie_salle and not STOP_EVENT.is_set():
-        pos_sortie_salle = find_image(image_name="sortie_salle_4_dc.png", confidence=0.9, region=ZONE_SORTIE_SALLE)
+        pos_sortie_salle = find_image(image=img_sortie, confidence=0.9, region=ZONE_SORTIE_SALLE)
         if not pos_sortie_salle:
             fight_intensive()
 
@@ -201,8 +206,9 @@ def main_for_dj_dc():
     move(key="d", duration=2.2, sleep_before=4, sleep_after=0.5)
     
     pos_sortie_salle = None
+    img_sortie = cv2.imread(BASE_IMAGE_PATH + "coffre_salle_5_dc.png")
     while not pos_sortie_salle and not STOP_EVENT.is_set():
-        pos_sortie_salle = find_image(image_name="coffre_salle_5_dc.png", confidence=0.8)
+        pos_sortie_salle = find_image(image=img_sortie, confidence=0.8)
         if not pos_sortie_salle:
             fight_intensive()
             move(key="q", duration=0.1, sleep_before=0, sleep_after=0)
@@ -240,8 +246,9 @@ def main_for_faille():
         keyboard.press_and_release("&") # Attirance
 
         pos_coffre_faille = None
+        img_sortie = cv2.imread(BASE_IMAGE_PATH + "coffre_faille.png")
         while detect_fight() and not STOP_EVENT.is_set() and not pos_coffre_faille:
-            pos_coffre_faille = find_image(image_name="coffre_faille.png", confidence=0.9, region=(687, 382, 49, 36))
+            pos_coffre_faille = find_image(image=img_sortie, confidence=0.9, region=(687, 382, 49, 36))
             if not pos_coffre_faille:
                 fight_intensive()
 

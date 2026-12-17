@@ -1,3 +1,4 @@
+import numpy as np
 import pyautogui
 import keyboard
 
@@ -27,10 +28,12 @@ def go_to_fleur() -> bool:
         interruptible_sleep(1)
         return False
 
-def find_image(image_name: str, confidence: float=0.8, grayscale: bool=True, region: tuple[int, int, int, int]|None=None):
+def find_image(image: str | np.ndarray, confidence: float=0.8, grayscale: bool=True, region: tuple[int, int, int, int]|None=None):
     """Find image on screen and return position or None"""
+    if isinstance(image, str):
+        image = BASE_IMAGE_PATH + image
     try:
-        return pyautogui.locateOnScreen(BASE_IMAGE_PATH + image_name, 
+        return pyautogui.locateOnScreen(image, 
                                         confidence=confidence, 
                                         grayscale=grayscale, 
                                         region=region)
