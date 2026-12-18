@@ -62,7 +62,7 @@ def detect_chat_message(words_to_search:list[str]):
     interruptible_sleep(1)
     img = take_screen_zone(zone=zone_chat)
     texts: list[str] = predict_text(img)
-    print(texts)
+    # print(texts)
 
     # INFO: Search for the wanted number in the list of texts
     return search_word_in_list(search_words=words_to_search, words_list=texts)
@@ -73,7 +73,7 @@ def detect_fight():
     zone_fight = {'left': 787, 'top': 330, 'width': 345, 'height': 319}
     img = take_screen_zone(zone=zone_fight)
     texts: list[str] = predict_text(img)
-    print(texts)
+    # print(texts)
 
     # INFO: Search for the wanted number in the list of texts
     words_to_search = ["!", "+", "-", 

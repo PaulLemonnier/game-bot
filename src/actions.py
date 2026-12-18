@@ -48,16 +48,14 @@ def fight_intensive() -> None:
     pyautogui.click(x=701, y=968) # pied du sacrieur
     interruptible_sleep(0.5)
     pyautogui.click(x=1215, y=968) # cac
-    interruptible_sleep(0.2)
+    interruptible_sleep(0.25)
     keyboard.press_and_release("é") # épée volante
-    interruptible_sleep(0.2)
-    pyautogui.click(x=701, y=968) # pied du sacrieur
-    interruptible_sleep(0.5)
+    interruptible_sleep(0.25)
     keyboard.press_and_release("&") # attirance
-    interruptible_sleep(0.2)
+    interruptible_sleep(0.25)
     pyautogui.click(x=1082, y=968) # afflux
-    # interruptible_sleep(0.4)
-    # pyautogui.click(x=1148, y=962) # punition
+    interruptible_sleep(0.25)
+    pyautogui.click(x=1148, y=962) # punition
 
 def defend_peche(peche_attempt: int=2) -> None:
     list_is_fish = [peche()]
@@ -97,7 +95,7 @@ def advanced_fight(skills: list[dict[str,any]], lag: float=0.1) -> list[dict[str
 
     return skills
 
-def spiral_move(max_steps: int=12) -> list[tuple[int]]:
+def spiral_move(max_steps: int=10) -> list[tuple[int]]:
     """Generate a spiral route with max_steps steps"""
     if not hasattr(spiral_move, "step"):
         spiral_move.step = 0

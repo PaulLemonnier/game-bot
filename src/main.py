@@ -220,8 +220,9 @@ def main_for_faille():
         interruptible_sleep(click[2])
 
         pyautogui.click(x=701, y=968) # Pied du sacrieur
-        interruptible_sleep(1)
+        interruptible_sleep(1.5)
         keyboard.press_and_release("&") # Attirance
+        interruptible_sleep(0.1)
 
         pos_coffre_faille = None
         img_sortie = cv2.imread(BASE_IMAGE_PATH + "coffre_faille.png")
@@ -234,6 +235,7 @@ def main_for_faille():
             pyautogui.click(x=1125, y=644) # Nouvelle faille
             spiral_move.step = 0
             spiral_move.history.clear()
+            print("New faille")
             interruptible_sleep(2)
 
 @launch_loop
